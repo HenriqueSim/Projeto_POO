@@ -1,0 +1,13 @@
+package EP;
+
+public abstract class Event {
+
+    private int timestamp;
+
+    public Event(int time){
+        this.timestamp = time;
+    }
+
+    public abstract void execute();
+
+}

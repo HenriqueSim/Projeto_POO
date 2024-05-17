@@ -1,0 +1,13 @@
+package EP;
+
+public class Reproduce extends Event {
+
+    public Reproduce(int time){
+        super(time);
+    }
+
+    public void execute(){
+        System.out.println("Reproduce");
+    }
+    
+}
