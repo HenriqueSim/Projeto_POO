@@ -1,6 +1,6 @@
 package EP;
 
-public abstract class Event {
+public abstract class Event implements IEvent{
 
     private int timestamp;
 

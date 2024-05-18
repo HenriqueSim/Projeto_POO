@@ -7,7 +7,7 @@ public class Distribution {
     public int[] planetarySystems;
     public Cost Icost;
 
-    public Distribution(int id, int[] planetarySystems,  Cost Icost){
+    public Distribution(int id, int[] planetarySystems, Cost Icost){
         
         //implement the getCost method from the Cost interface
         this.patrolID = id;
