@@ -17,7 +17,7 @@ public class Empire implements Solution{
 
     private int comfort;
     private ArrayList<Distribution> distributions;
-    private MatrixC matrix;   //Pointer of new matrix?
+    private MatrixC matrix;   //Pointer to the matrix?
     private int nPatrols;
 
     public Empire(ArrayList<Distribution> distributions, int nPatrols){

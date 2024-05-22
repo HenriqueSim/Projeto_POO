@@ -10,6 +10,10 @@ public class Reproduce extends Event {
 
     public void execute(){
         System.out.println("Reproduce");
+
+        //Create a new individual based on the parents
+        
+
     }
     
 }
