@@ -1,4 +1,4 @@
-package EP;
+package DSS;
 
 public interface IEvent {
     

@@ -1,6 +1,8 @@
-package EP;
+package PA;
 
-public class Mutate extends Event{
+import DSS.Event;
+
+public abstract class Mutate extends Event{
 
     public Mutate(int time){
         super(time);
