@@ -1,6 +1,4 @@
-package PA;
-
-import DSS.Event;
+package EP;
 
 public class Death extends Event{
 
