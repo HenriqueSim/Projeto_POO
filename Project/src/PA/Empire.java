@@ -1,31 +1,54 @@
 package PA;
 
+import java.util.ArrayList;
+
+
+/*********************************************
+ * Class Empire
+ * 
+ * This class represents an empire which is a possible solution to the problem
+ * This is also the individual of the population (Evolution Programming package)
+ * 
+ * 
+ * 
+ * 
+ *********************************************/
 public class Empire implements Solution{
 
-    private int fitness;
-    private MatrixC matrix;
-    private Distribution[] distributions;
+    private int comfort;
+    private ArrayList<Distribution> distributions;
+    private MatrixC matrix;   //Pointer of new matrix?
     private int nPatrols;
 
-    public Empire(MatrixC matrix){
-        this.fitness = 0;
-        this.matrix = matrix;
+    public Empire(ArrayList<Distribution> distributions, int nPatrols){
+        this.matrix = MatrixC.getInstance(10, 10);
+        this.distributions = distributions;
+        this.comfort = calculateComfort();
     }
 
-    public int calculateFitness(){
+
+
+    public int calculateComfort(){
 
         int tz = 0;
         int t_min = this.matrix.getT_min();
+        int t_aux = 0;
 
         //Calculate the cost of the most time consuming patrol
         for (int i = 0; i < this.nPatrols; i++){
-            if (tz < this.distributions[i].getCost()) {
-                tz = this.distributions[i].getCost();
+            if (tz < (t_aux = this.distributions.get(i).getCost())) {
+                tz = t_aux;
             }
         }
 
-        //Calculate the fitness of the empire
-        return this.fitness = t_min/tz;
+        //Calculate the comfort of the empire
+        return this.comfort = t_min/tz;
     }
+
+    public int getComfort(){
+        return this.comfort;
+    }
+
+
     
 }

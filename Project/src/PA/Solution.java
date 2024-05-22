@@ -2,6 +2,6 @@ package PA;
 
 public interface Solution {
 
-    public int calculateFitness();
+    public int getComfort();
     
 }

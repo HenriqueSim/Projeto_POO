@@ -3,8 +3,9 @@ package PA;
 /*********************************************
  *  MatrixC.java
  * 
- * This class represents a matrix of costs
+ * This class represents a matrix of costs that implements a Singleton pattern
  * Methods:
+ * 
  * - getCost: returns the sum of the values of the matrix in the line and columns specified
  * - tMin: returns the sum of the minimum values of each collumn of the matrix
  * 
@@ -16,12 +17,14 @@ package PA;
 
 public class MatrixC implements Cost{
 
+    private static MatrixC matrixC;
+
     private int[][] matrix;
     private int rows;
     private int columns;
     private int t_min;
 
-    public MatrixC(int rows, int columns) {
+    private MatrixC(int rows, int columns) {
         this.rows = rows;
         this.columns = columns;
         matrix = new int[rows][columns];
@@ -34,12 +37,24 @@ public class MatrixC implements Cost{
     }
 
 
-    public MatrixC(int[][] matrix) {
-        this.matrix = matrix;
-        this.rows = matrix.length;
-        this.columns = matrix[0].length;
-    }
+    public static MatrixC getInstance(int rows, int columns) {
+        if (matrixC == null) {
+            matrixC = new MatrixC(rows, columns);
+        }
+        return matrixC;
+    }   
 
+    /*******Implementation of the getMatrix method from the Cost interface********\
+     *  Arguments: none
+     *  Return: the matrix of costs
+     *  Side effects: none
+     * 
+     * 
+     *****************************************************************************/
+
+    public int[][] getMatrix() {
+        return matrix;
+    }
     /*******Implementation of the tMin method from the Cost interface********\
     / Arguments: none
     / Return: the sum of the minimum values of each collumn of the matrix

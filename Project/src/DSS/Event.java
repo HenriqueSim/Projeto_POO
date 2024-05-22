@@ -1,4 +1,4 @@
-package EP;
+package DSS;
 
 public abstract class Event implements Comparable<IEvent>{
 
