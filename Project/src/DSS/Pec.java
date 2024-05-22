@@ -1,5 +1,6 @@
 package DSS;
 
+import EP.Event;
 import java.util.PriorityQueue;
 
 //Implements Pending Event Container using Singleton pattern
