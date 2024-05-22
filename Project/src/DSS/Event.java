@@ -1,13 +1,55 @@
 package DSS;
 
-public abstract class Event implements IEvent{
+public abstract class Event implements Comparable<IEvent>{
 
-    private int timestamp;
+    private double timestamp;
+    private int parameter;
+    private Population population;
+    private Individual individual;
 
-    public Event(int time){
-        this.timestamp = time;
+    public Event(Population population, Individual individual, int parameter){
+        setParameter(parameter);
+        setPopulation(population);
+        setIndividual(individual);
+        setTime();
     }
 
-    public abstract void execute();
+    public abstract void setTime();
 
+    void setParameter(int parameter) {
+        this.parameter = parameter;
+    }
+
+    void setPopulation(Population population) {
+        this.population = population;
+    }
+
+    void setIndividual(Individual individual) {
+        this.individual = individual;
+    }
+
+    int getParameter() {
+        return this.parameter;
+    }
+
+    Population getPopulation() {
+        return this.population;
+    }
+
+    Individual getIndividual() {
+        return this.individual;
+    }
+
+    public double getTimestamp(){
+        return this.timestamp;
+    }
+
+
+    @Override  // to be used in PriorityQueue
+    public int compareTo(Event other) {
+        return Integer.compare(getTimestamp(), other.getTimestamp());
+    }
+    
+    public abstract void execute();
+    
 }

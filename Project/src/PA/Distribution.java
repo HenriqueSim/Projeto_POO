@@ -4,7 +4,7 @@ public class Distribution {
 
     public int cost;
     public int patrolID;
-    public int[] planetarySystems;
+    public int[] planetarySystems; //Arraylist<Integer> planetarySystems;
     public Cost Icost;
 
     public Distribution(int id, int[] planetarySystems, Cost Icost){
@@ -14,6 +14,8 @@ public class Distribution {
         this.planetarySystems = planetarySystems;
         this.cost = Icost.getCost(id, planetarySystems);
     }
+
+    //public static List<Distribuition> dist;
 
 
     public int getCost(){
