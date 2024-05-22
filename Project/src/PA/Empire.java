@@ -2,17 +2,17 @@ package PA;
 
 public class Empire implements Solution{
 
-    private int fitness;
+    private int comfort;
     private MatrixC matrix;
     private Distribution[] distributions;
     private int nPatrols;
 
     public Empire(MatrixC matrix){
-        this.fitness = 0;
+        this.comfort = 0;
         this.matrix = matrix;
     }
 
-    public int calculateFitness(){
+    public int calculateComfort(){
 
         int tz = 0;
         int t_min = this.matrix.getT_min();
@@ -24,8 +24,8 @@ public class Empire implements Solution{
             }
         }
 
-        //Calculate the fitness of the empire
-        return this.fitness = t_min/tz;
+        //Calculate the comfort of the empire
+        return this.comfort = t_min/tz;
     }
     
 }
