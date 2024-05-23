@@ -1,8 +1,8 @@
-package PA;
-
-import DSS.Event;
+package EP;
 
 public class Death extends Event{
+
+    //individuo = new Individuo();
 
     public Death(int time){
         super(time);
@@ -10,6 +10,6 @@ public class Death extends Event{
 
     public void execute(){
         System.out.println("Death");
+        //notify(this.individuo, death);
     }
-    
 }
