@@ -3,8 +3,8 @@ package DSS;
 import java.util.Random;
 
 public class Random_Exp implements Probability_Distribution{
-	private double m;
-	private Random random;
+	private final double m;
+	private final Random random;
 	
 	//Constructor
 	public Random_Exp(double m) {
@@ -13,6 +13,7 @@ public class Random_Exp implements Probability_Distribution{
 	}
 	
 
+        @Override
 	public double getRandom(){
 		double next = random.nextDouble();
 		return -m*Math.log(1.0-next);

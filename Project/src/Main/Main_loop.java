@@ -1,4 +1,6 @@
 package Main;
+import DSS.Pec;
+import EP.*;
 
 
 /**********************************************************************
@@ -14,7 +16,30 @@ package Main;
 public class Main_loop{
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        
+    	//Parameters (they should be arguments of the program but im defining them here for now)
+    	int initialIndividuals = 5;
+    	int epidemicThreshold = 8;
+        int numberPatrols = 3;
+        int numberPlanetarySystems = 5;
+    	double maxSimTime = 500;
+        double currentTime = 0;
+
+    	Population population = new Population(initialIndividuals, numberPatrols, numberPlanetarySystems);
+        //For cycle - add initial individuals
+
+        //Initialize PEC
+        Pec pec = Pec.getInstance();
+
+        //Add initial events
+
+        //SImulation loop
+        while (currentTime < maxSimTime && pec.hasPendingEvents()){
+            Event nextEvent = pec.nextEvent;
+            currentTime = nextEvent.getTimestamp();
+        }
+
+
     }
 
 }
