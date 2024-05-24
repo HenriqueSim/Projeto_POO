@@ -33,11 +33,15 @@ public class Main_loop{
 
         //Add initial events
 
-        //SImulation loop
+        //Simulation loop
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
-            Event nextEvent = pec.nextEvent;
-            currentTime = nextEvent.getTimestamp();
+            IEvent nextEvent = pec.nextEvent();
+            currentTime = ((Event) nextEvent).getTimestamp();
+            //Execute event
+            nextEvent.execute();
         }
+
+        System.out.println("Simulation Finished at: " + currentTime);
 
 
     }

@@ -1,8 +1,7 @@
 package DSS;
 
+import EP.IEvent;
 import java.util.PriorityQueue;
-
-import EP.Event;
 
 //Implements Pending Event Container using Singleton pattern
 
@@ -11,7 +10,7 @@ public class Pec {
     private static Pec instance;
     
     // PriorityQueue to hold pending events
-    private PriorityQueue<Event> pendingEvents;
+    private PriorityQueue<IEvent> pendingEvents;
     
     //Constructor
     private Pec() {
@@ -27,12 +26,12 @@ public class Pec {
     }
     
     //Add event
-    public void addEvent(Event event) {
+    public void addEvent(IEvent event) {
     	pendingEvents.offer(event);
     }
     
     //Next event
-    public Event nextEvent() {
+    public IEvent nextEvent() {
     	return pendingEvents.poll();
     }
     
