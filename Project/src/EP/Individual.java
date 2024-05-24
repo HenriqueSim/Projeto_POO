@@ -1,6 +1,6 @@
 package EP;
 
-public class Individual {
+public abstract class Individual { 
     
     //private Matrix matrix;  
     private double fitness;
@@ -64,12 +64,12 @@ public class Individual {
         return time;
     }
 
+    /*  
     public Individual reproduce(Individual ind){
         // Create a new individual
         return new Individual();
 
     }
-    /*  
     public createEvents(int nu, int ro){
         // Create events
         double time = 0;
