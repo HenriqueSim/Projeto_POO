@@ -23,38 +23,28 @@ public class MatrixC implements Cost{
     private int rows;
     private int columns;
     private int t_min;
+    private String file; 
 
-    private MatrixC(int rows, int columns) {
-        this.rows = rows;
-        this.columns = columns;
+    private MatrixC() {
         matrix = new int[rows][columns];
         //initialize the matrix with random values
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < columns; j++) {
-                matrix[i][j] = (int) (Math.random() * 100);
-            }
+        if (file == null) {
+            initializeMatrixRandom();
+        }
+        else {
+            initializeMatrixFile();
         }
     }
 
-
-    public static MatrixC getInstance(int rows, int columns) {
+    public static MatrixC getInstance() {
         if (matrixC == null) {
-            matrixC = new MatrixC(rows, columns);
+            System.out.println("Creating matrix for the first time");
+            matrixC = new MatrixC();
         }
+        
         return matrixC;
-    }   
-
-    /*******Implementation of the getMatrix method from the Cost interface********\
-     *  Arguments: none
-     *  Return: the matrix of costs
-     *  Side effects: none
-     * 
-     * 
-     *****************************************************************************/
-
-    public int[][] getMatrix() {
-        return matrix;
     }
+
     /*******Implementation of the tMin method from the Cost interface********\
     / Arguments: none
     / Return: the sum of the minimum values of each collumn of the matrix
@@ -76,11 +66,6 @@ public class MatrixC implements Cost{
         this.t_min = this.t_min/this.rows;
     }
 
-    public int getT_min() {
-        return t_min;
-    }
-
-
     /*******Implementation of the getCost method from the Cost interface********\
     / Arguments: a line and an array of columnspassed as parameters
     / Return: the sum of the values of the matrix in the line and columns specified
@@ -93,6 +78,63 @@ public class MatrixC implements Cost{
             cost += matrix[line][columns[j]];
         }
         return cost;
+    }
+
+    /*******Implementation of the initializeMatrixRandom method********\
+     * Arguments: none
+     * Return: none
+     * Side effects: initializes the matrix with random values
+     * *****************************************************************/
+
+    public void initializeMatrixRandom() {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                matrix[i][j] = (int) (Math.random() * 100);
+            }
+        }
+    }
+
+    /*******Implementation of the initializeMatrixFile method********\
+     * 
+     * 
+     * 
+     * 
+     * *****************************************************************/
+
+    public void initializeMatrixFile() {
+        //read the file and initialize the matrix
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                matrix[i][j] = 0;
+            }
+        }
+    }
+
+    public int getT_min() {
+        return t_min;
+    }
+
+    public void setRows(int rows) {
+        this.rows = rows;
+    }
+
+    public void setColumns(int columns) {
+        this.columns = columns;
+    }
+
+    public void setFile(String file) {
+        this.file = file;
+    }
+
+
+    /*******Implementation of the getMatrix method from the Cost interface********\
+     *  Arguments: none
+     *  Return: the matrix of costs
+     *  Side effects: none
+     *****************************************************************************/
+
+    public int[][] getMatrix() {
+        return matrix;
     }
 
     

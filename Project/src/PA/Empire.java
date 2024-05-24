@@ -21,7 +21,7 @@ public class Empire implements Solution{
     private int nPatrols;
 
     public Empire(ArrayList<Distribution> distributions, int nPatrols){
-        this.matrix = MatrixC.getInstance(10, 10);
+        this.matrix = MatrixC.getInstance();
         this.distributions = distributions;
         this.comfort = calculateComfort();
     }
