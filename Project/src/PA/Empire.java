@@ -1,6 +1,7 @@
 package PA;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 
 /*********************************************
@@ -55,8 +56,17 @@ public class Empire implements Solution{
 
 
     public void initializeDistributionsRandom(){
+        int nPlanetarySystems = 0;      //Number of planetary systems for the specific distribution
+        int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
+        Random rand = new Random();
         for (int i = 0; i < this.nPatrols; i++){
-            this.distributions.add(new Distribution(i));
+            if (i == this.nPatrols - 1){
+                nPlanetarySystems = 10 - sumPlanetarySystems;
+            }
+            else{
+                sumPlanetarySystems += nPlanetarySystems = rand.nextInt(10 - sumPlanetarySystems);
+            }
+            this.distributions.add(new Distribution(i, nPlanetarySystems));
         }
     }
 

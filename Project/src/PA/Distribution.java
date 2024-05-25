@@ -1,6 +1,7 @@
 package PA;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 
 /*********************************************
@@ -29,18 +30,19 @@ public class Distribution {
     public Distribution(int id, ArrayList<Integer> planetarySystems){
         this.patrolID = id;
         this.planetarySystems = planetarySystems;
-        this.cost = Icost.getCost(id, planetarySystems);
+        this.cost = Icost.calculateCost(id, planetarySystems);
     }
     
 
-
-    public Distribution(int id){
-        this.cost = 0;
-        this.patrolID = 0;
+    public Distribution(int id, int nPlanetarySystems){
+        this.patrolID = id;
+        for (int i = 0; i < 10; i++){
+            this.planetarySystems.add((int) (Math.random() * 10));
+        }
         this.planetarySystems = new ArrayList<Integer>();
+        this.cost = Icost.calculateCost(id, planetarySystems);
     }
 
-    //public static List<Distribuition> dist;
 
 
     public int getCost(){

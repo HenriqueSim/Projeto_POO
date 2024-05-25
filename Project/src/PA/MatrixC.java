@@ -82,7 +82,7 @@ public class MatrixC implements Cost{
     / Side effects: none
     / Complexity: O(m) where m is the number of columns
     /***************************************************************************/
-    public int getCost(int line, ArrayList<Integer> columns) {
+    public int calculateCost(int line, ArrayList<Integer> columns) {
         int cost = 0;
         for (int j = 0; j < columns.size(); j++) {
             cost += matrix[line][columns.get(j)];
