@@ -26,6 +26,14 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
+    public Empire(int nPatrols){
+        this.matrix = MatrixC.getInstance();
+        this.distributions = new ArrayList<Distribution>();
+        initializeDistributionsRandom();
+        this.comfort = 0;
+        this.nPatrols = nPatrols;
+    }
+
 
 
     public int calculateComfort(){
@@ -43,6 +51,13 @@ public class Empire implements Solution{
 
         //Calculate the comfort of the empire
         return this.comfort = t_min/tz;
+    }
+
+
+    public void initializeDistributionsRandom(){
+        for (int i = 0; i < this.nPatrols; i++){
+            this.distributions.add(new Distribution(i));
+        }
     }
 
     public int getComfort(){

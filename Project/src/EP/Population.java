@@ -12,8 +12,7 @@ public class Population {
     private static Population instance;
 
     // Step 2: Make the constructor private to prevent instantiation from other classes
-    private Population(int m, int n) {
-        this.m = m;
+    private Population(int n_ind, int n) {
         this.n = n;
         this.individuals = new ArrayList<Individual>();
     }
@@ -21,7 +20,7 @@ public class Population {
     // Step 3: Provide a public static method to get the instance
     public static Population getInstance(int n_ind, int m, int n) {
         if (instance == null) {
-            instance = new Population(n_ind, m, n, t_min);
+            instance = new Population( n_ind, n);
         }
         return instance;
     }
@@ -36,6 +35,10 @@ public class Population {
 
     public void setM(int m){
         this.m = m;
+    }
+
+    public void setN_ind(int n_ind){
+        this.n_ind = n_ind;
     }
 
     public int getM(){

@@ -1,6 +1,7 @@
 package Main;
 import DSS.Pec;
 import EP.*;
+import PA.MatrixC;
 
 
 /**********************************************************************
@@ -25,7 +26,9 @@ public class Main_loop{
     	double maxSimTime = 500;
         double currentTime = 0;
 
-    	Population population = new Population(initialIndividuals, numberPatrols, numberPlanetarySystems);
+        MatrixC matrixC = MatrixC.getInstance(3, 5);
+
+    	Population population = Population.getInstance(initialIndividuals, numberPatrols, numberPlanetarySystems);
         //For cycle - add initial individuals
 
         //Initialize PEC
