@@ -1,64 +1,64 @@
 package EP;
 
-public abstract class Individual { 
+import java.util.ArrayList;
+import java.util.List;
+import PA.*;
+
+public class Individual { 
     
-    //private Matrix matrix;  
+    private Solution solution;    
     private double comfort;
-    private ArrayList<Distribuition> distribuitions;
+    private ArrayList<Distribution> distributions;
     private int tz = 0; // Cost of the most m consuming patrol
 
-    public Individual(double t_min, List<Distribuition> distribuitions){
+    public Individual(Solution s){
         
-        setDistribuitions();
+        //setDistribuitions();
+        this.solution = s;
+        //setTz();
         
-        setTz();
-        
-        calculateFitness(t_min);
+        //getComfort(t_min);
     }
 
 
-    public void setDistribuitions(List<Distribuition> distribuitions){
-        this.distribuitions = new ArrayList<>(distribuitions);
+    public void setDistribuitions(List<Distribution> distributions){
+        this.distributions = new ArrayList<>(distributions);
     }
     
     
-    public ArrayList<Distribuition> getDistribuitions(){
-        return this.distribuitions;
+    public ArrayList<Distribution> getDistribuitions(){
+        return this.distributions;
     }
 
     public void setTz(){
 
-        for (int i = 0; i < this.distribuitions.size(); i++){
-            if (this.tz < this.distribuitions.get(i).getCost()){
-                this.tz = this.distribuitions.get(i).getCost();
+        for (int i = 0; i < this.distributions.size(); i++){
+            if (this.tz < this.distributions.get(i).getCost()){
+                this.tz = this.distributions.get(i).getCost();
             }  
         }    
     }
 
-    public void calculateFitness(double t_min){
-        this.fitness = t_min/this.tz;      
-    }
-
-    public double getFitness(){
-        return this.fitness;
+    public double getComfort(){
+        return this.comfort;
     }
 
 
     public double calculateDeath(int mu){
         double m = 0;
-        m = (1 - log(1 - this.fitness))*mu;
+        m = (1 - Math.log(1 - this.comfort))*mu;
         return m;
     }
 
     public double calculateReproduction(int ro){
         double m = 0;
-        m = (1 - log(this.fitness))*ro;
+        m = (1 - Math.log(this.comfort))*ro;
         return m;
     }
 
     public double calculateMutation(int sigma){
         double m = 0;
-        m = (1 - log(this.fitness))*sigma;
+        m = (1 - Math.log(this.comfort))*sigma;
         return m;
     }
 

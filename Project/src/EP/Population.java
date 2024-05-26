@@ -3,9 +3,23 @@ package EP;
 import java.util.ArrayList;
 import java.util.Random;
 
+import DSS.Pec;
+import DSS.Random_Exp;
+import PA.*;
+
+/*********************************************
+ * Class Population
+ * 
+ * This class represents the population of the Evolution Programming algorithm
+ * 
+ * 
+ * 
+ * 
+ *********************************************/
+
 public class Population {
 
-    private ArrayList<Empire> individuals;
+    private ArrayList<Individual> individuals;
     private int m;
     private int n;
     private int mu;
@@ -16,17 +30,16 @@ public class Population {
     private static Population instance;
 
     // Step 2: Make the constructor private to prevent instantiation from other classes
-    private Population(int v, int n, int m) {
-        this.m = m;
-        this.n = n;
-        this.individuals = new ArrayList<Empire>();
-        createPopulation(v);
+    private Population( int nMaxIndividuals) {
+
+        this.individuals = new ArrayList<Individual>(nMaxIndividuals);
+        //createPopulation(v);
     }
 
     // Step 3: Provide a public static method to get the instance
-    public static Population getInstance(int v, int n, int m) {
+    public static Population getInstance(int nMaxIndividuals) {
         if (instance == null) {
-            instance = new Population(v, n, m);
+            instance = new Population(nMaxIndividuals);
         }
         return instance;
     }
@@ -55,7 +68,7 @@ public class Population {
         this.individuals = individuals;
     }
     
-    public ArrayList<Empire> getIndividuals() {
+    public ArrayList<Individual> getIndividuals() {
         return this.individuals;
     }
 
@@ -69,27 +82,27 @@ public class Population {
         this.n_ind--;
     }
 
-    public void createPopulation(int v){
-        Pec pec = Pec.getInstance();
+    // public void createPopulation(int v){
+    //     Pec pec = Pec.getInstance();
 
-        for (int i = 0; i < v; i++){
-            addIndividual(new Empire(getN()));
+    //     for (int i = 0; i < v; i++){
+    //         addIndividual(new Individual(new Empire));
 
-            Random_Exp randomD = new Random_Exp(this.individuals.get(i).calculateDeath(this.mu));
-            Death death = new Death(randomD.getRandom(), this.individuals.get(i));
-            pec.addEvent(death);
+    //         Random_Exp randomD = new Random_Exp(this.individuals.get(i).calculateDeath(this.mu));
+    //         Death death = new Death(randomD.getRandom(), this.individuals.get(i));
+    //         pec.addEvent(death);
 
-            Random_Exp randomR = new Random_Exp(this.individuals.get(i).calculateReproduce(this.ro));
-            Reproduce reproduce = new Reproduce(randomR.getRandom(), this.individuals.get(i));
-            if(reproduce.compareTo(death) <= 0){
-		        pec.addEvent(reproduce);
-            }
+    //         Random_Exp randomR = new Random_Exp(this.individuals.get(i).calculateReproduce(this.ro));
+    //         Reproduce reproduce = new Reproduce(randomR.getRandom(), this.individuals.get(i));
+    //         if(reproduce.compareTo(death) <= 0){
+	// 	        pec.addEvent(reproduce);
+    //         }
 
-            Random_Exp randomM = new Random_Exp(this.individuals.get(i).calculateMutate(this.sigma));
-            Mutate mutate = new Mutate(randomM.getRandom(), this.individuals.get(i));
-            if(mutate.compareTo(death) <= 0){
-                pec.addEvent(mutate);
-            }
-        }
-    }
+    //         Random_Exp randomM = new Random_Exp(this.individuals.get(i).calculateMutate(this.sigma));
+    //         Mutate mutate = new Mutate(randomM.getRandom(), this.individuals.get(i));
+    //         if(mutate.compareTo(death) <= 0){
+    //             pec.addEvent(mutate);
+    //         }
+    //     }
+    // }
 }

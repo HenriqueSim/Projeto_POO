@@ -1,5 +1,7 @@
 package EP;
 
+import PA.*;
+
 public class Reproduce extends Event {
 
     private Empire empire;

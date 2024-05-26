@@ -3,6 +3,8 @@ package PA;
 import java.util.ArrayList;
 import java.util.Random;
 
+import EP.Solution;
+
 
 /*********************************************
  * Class Empire
@@ -20,6 +22,7 @@ public class Empire implements Solution{
     private ArrayList<Distribution> distributions;
     private MatrixC matrix;   //Pointer to the matrix?
     private int nPatrols;
+    private int nPlanetarySystems;
 
     public Empire(ArrayList<Distribution> distributions, int nPatrols){
         this.matrix = MatrixC.getInstance();
@@ -27,12 +30,13 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
-    public Empire(int nPatrols){
+    public Empire(int nPatrols, int nPlanetarySystems){
         this.matrix = MatrixC.getInstance();
+        this.nPlanetarySystems = nPlanetarySystems;
         this.distributions = new ArrayList<Distribution>();
-        initializeDistributionsRandom();
-        this.comfort = 0;
         this.nPatrols = nPatrols;
+        initializeDistributionsRandom();
+        this.comfort = calculateComfort();
     }
 
 
@@ -56,17 +60,17 @@ public class Empire implements Solution{
 
 
     public void initializeDistributionsRandom(){
-        int nPlanetarySystems = 0;      //Number of planetary systems for the specific distribution
+        int nElements = 0;      //Number of planetary systems for the specific distribution
         int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
         Random rand = new Random();
         for (int i = 0; i < this.nPatrols; i++){
             if (i == this.nPatrols - 1){
-                nPlanetarySystems = 10 - sumPlanetarySystems;
+                nElements = this.nPlanetarySystems - sumPlanetarySystems;
             }
             else{
-                sumPlanetarySystems += nPlanetarySystems = rand.nextInt(10 - sumPlanetarySystems);
+                sumPlanetarySystems += nElements = rand.nextInt(this.nPlanetarySystems - sumPlanetarySystems);
             }
-            this.distributions.add(new Distribution(i, nPlanetarySystems));
+            this.distributions.add(new Distribution(i, nElements));
         }
     }
 

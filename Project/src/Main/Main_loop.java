@@ -2,6 +2,7 @@ package Main;
 import DSS.Pec;
 import EP.*;
 import PA.MatrixC;
+import PA.Empire;
 
 
 /**********************************************************************
@@ -26,9 +27,15 @@ public class Main_loop{
     	double maxSimTime = 500;
         double currentTime = 0;
 
+
         MatrixC matrixC = MatrixC.getInstance(3, 5);
 
-    	Population population = Population.getInstance(initialIndividuals, numberPatrols, numberPlanetarySystems);
+    	Population population = Population.getInstance(epidemicThreshold);
+        
+        //Create initial individuals and add them to the population
+        for (int i = 0; i < numberInitialIndividuals; i++){
+            population.addIndividual(new Individual(new Empire(numberPatrols, numberPlanetarySystems)));
+        }
         //For cycle - add initial individuals
         for (int i = 0; i< numberInitialIndividuals; i++){
             for (int j = 0; j< numberPatrols; j++){
