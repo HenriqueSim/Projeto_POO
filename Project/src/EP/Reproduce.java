@@ -5,6 +5,7 @@ import PA.*;
 public class Reproduce extends Event {
 
     private Empire empire;
+    private deathTimeStamp;
 
     public Reproduce(int timestamp, Empire empire){
         super(timestamp);
@@ -80,13 +81,15 @@ public class Reproduce extends Event {
         Empire newEmpire = new Empire(newDistribuitions);
         population.addEmpire(newEmpire);
 
-        //calculate new reproduce - parent
+        //calculate new reproduce - parent (verify if it is post to death)
         //calculate new events 
 
         System.out.println("Reproduce");
 
     }
     
+
+    // verify if it is post to death
 }
 
 

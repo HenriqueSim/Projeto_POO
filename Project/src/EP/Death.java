@@ -9,17 +9,9 @@ public class Death extends Event{
         setEmpire(empire);
     }
 
-    void setEmpire(Empire empire) {
-        this.Empire = empire;
-    }
-
-    Empire getEmpire() {
-        return this.empire;
-    }
-
     public void execute(){
         Population population = Population.getInstance();
-        population.removeEmpire(getEmpire());
+        population.removeEmpire(this.empire);
         System.out.println("Death");
     }
     

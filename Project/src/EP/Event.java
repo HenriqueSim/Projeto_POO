@@ -1,26 +1,28 @@
 package EP;
 
-public abstract class Event implements Comparable<IEvent>{
+import java.lang.Comparable;
+
+public abstract class Event implements Comparable<IEvent> , IEvent{
 
     private double timestamp;
 
-    public Event(int timestamp){
-        setTimestamp(timestamp);
-    }
-
-    void setTimestamp(double timestamp) {
+    public Event(double timestamp){
         this.timestamp = timestamp;
     }
+
     public double getTimestamp(){
         return this.timestamp;
     }
 
-
-    @Override  // to be used in PriorityQueue
-    public int compareTo(Event other) {
-        return Integer.compare(getTimestamp(), other.getTimestamp());
+    public void setTimestamp(double timestamp){
+        this.timestamp = timestamp;
     }
-    
+
     public abstract void execute();
+
+    @Override
+    public int compareTo(IEvent other) {
+        return Double.compare(this.timestamp, ((Event)other).getTimestamp());
+    }
     
 }
