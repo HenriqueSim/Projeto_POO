@@ -27,8 +27,14 @@ public class Reproduce extends Event {
 
         List<Distribuition> newDistribuitions = new ArrayList<>();
         for (Distribuition d : getEmpire().getDistribuitions()) {
-            newDistribuitions.add(new Distribuition(d)); // Create deep copies
+            newDistribuitions.add(new Distribuition(d)); // Create deep copies <-----
         }
+
+        /* To create deep copy of Distribuition
+        public Distribuition(Distribuition other) {
+            this.planetarySystems = new ArrayList<>(other.planetarySystems);
+        }
+        */
 
         //List<Distribuition> newDistribuitions = new ArrayList<>(getEmpire().getDistribuitions());
         int numToRemove = (int) Math.floor((1 - getEmpire().getComfort())*m);
@@ -80,3 +86,5 @@ public class Reproduce extends Event {
     }
     
 }
+
+

@@ -22,8 +22,6 @@ public class Mutate extends Event{
 
     public void execute(){
 
-        //List<Distribuition> distribuitions = this.population.getDistribuitions();
-        List<Distribuition> newDistribuitions = new ArrayList<>(getEmpire().getDistribuitions());
         List<Distribuition> distribuitions = getEmpire().getDistribuitions();
 
         Population population = Population.getInstance();

@@ -4,7 +4,7 @@ public class Death extends Event{
 
     private Empire empire;
 
-    public Death( int timestamp, Empire empire){
+    public Death(int timestamp, Empire empire){
         super(timestamp);
         setEmpire(empire);
     }

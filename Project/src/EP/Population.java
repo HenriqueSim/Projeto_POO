@@ -1,26 +1,32 @@
 package EP;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Population {
 
-    private ArrayList<Individual> individuals;
+    private ArrayList<Empire> individuals;
     private int m;
     private int n;
-    private int n_ind = 0;
+    private int mu;
+    private int ro;
+    private int sigma;
+    private int n_ind;
 
     private static Population instance;
 
     // Step 2: Make the constructor private to prevent instantiation from other classes
-    private Population(int n_ind, int n) {
+    private Population(int v, int n, int m) {
+        this.m = m;
         this.n = n;
-        this.individuals = new ArrayList<Individual>();
+        this.individuals = new ArrayList<Empire>();
+        createPopulation(v);
     }
 
     // Step 3: Provide a public static method to get the instance
-    public static Population getInstance(int n_ind, int m, int n) {
+    public static Population getInstance(int v, int n, int m) {
         if (instance == null) {
-            instance = new Population( n_ind, n);
+            instance = new Population(v, n, m);
         }
         return instance;
     }
@@ -37,16 +43,20 @@ public class Population {
         this.m = m;
     }
 
-    public void setN_ind(int n_ind){
-        this.n_ind = n_ind;
-    }
-
     public int getM(){
         return this.m;
     }
 
     public int getN_ind(){
         return this.n_ind;
+    }
+
+    public void setIndividuals(ArrayList<Empire> individuals) {
+        this.individuals = individuals;
+    }
+    
+    public ArrayList<Empire> getIndividuals() {
+        return this.individuals;
     }
 
     public void addIndividual(Individual ind){
@@ -57,5 +67,29 @@ public class Population {
     public void removeIndividual(Individual ind){
         this.individuals.remove(ind);
         this.n_ind--;
+    }
+
+    public void createPopulation(int v){
+        Pec pec = Pec.getInstance();
+
+        for (int i = 0; i < v; i++){
+            addIndividual(new Empire(getN()));
+
+            Random_Exp randomD = new Random_Exp(this.individuals.get(i).calculateDeath(this.mu));
+            Death death = new Death(randomD.getRandom(), this.individuals.get(i));
+            pec.addEvent(death);
+
+            Random_Exp randomR = new Random_Exp(this.individuals.get(i).calculateReproduce(this.ro));
+            Reproduce reproduce = new Reproduce(randomR.getRandom(), this.individuals.get(i));
+            if(reproduce.compareTo(death) <= 0){
+		        pec.addEvent(reproduce);
+            }
+
+            Random_Exp randomM = new Random_Exp(this.individuals.get(i).calculateMutate(this.sigma));
+            Mutate mutate = new Mutate(randomM.getRandom(), this.individuals.get(i));
+            if(mutate.compareTo(death) <= 0){
+                pec.addEvent(mutate);
+            }
+        }
     }
 }
