@@ -1,6 +1,6 @@
 package EP;
 
-public class Evolution implements Notification_handler{
+public class Evolution {
     
     private Population population;
 
@@ -8,10 +8,10 @@ public class Evolution implements Notification_handler{
         this.population = pop;
     }
 
-
+/* 
     public void notify(){
         System.out.println("Evolution has been notified");
-    }
+    } */
 
 
 }

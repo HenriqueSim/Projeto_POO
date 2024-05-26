@@ -9,8 +9,8 @@ import java.util.ArrayList;
  *  MatrixC.java
  * 
  * This class represents a matrix of costs that implements a Singleton pattern
- * Methods:
  * 
+ * Methods:
  * - getCost: returns the sum of the values of the matrix in the line and columns specified
  * - tMin: returns the sum of the minimum values of each collumn of the matrix
  * 
@@ -82,7 +82,7 @@ public class MatrixC implements Cost{
     / Side effects: none
     / Complexity: O(m) where m is the number of columns
     /***************************************************************************/
-    public int getCost(int line, ArrayList<Integer> columns) {
+    public int calculateCost(int line, ArrayList<Integer> columns) {
         int cost = 0;
         for (int j = 0; j < columns.size(); j++) {
             cost += matrix[line][columns.get(j)];

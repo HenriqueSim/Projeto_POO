@@ -2,35 +2,89 @@ package EP;
 
 public class Reproduce extends Event {
 
-    public Reproduce(Population population, Individual individual, int parameter){
-        super(population, individual, parameter);
-        setTime();
+    private Empire empire;
+
+    public Reproduce(int timestamp, Empire empire){
+        super(timestamp);
+        setEmpire(empire);
     }
 
+    void setEmpire(Empire empire) {
+        this.empire = empire;
+    }
 
-    public void setTime(){
-        this.timestamp = this.individual.calculateReproduction(this.parameter);
+    Empire getEmpire() {
+        return this.empire;
     }
 
     public void execute(){
 
-        List<Distribuition> distribuitions = this.population.getDistribuitions();
+        Population population = Population.getInstance();
+
+        int m = population.getM();
+        int n = population.getN();
         
-        int n = this.population.getN();
-        int m = this.population.getM();
-        //calculate how many systems to change
-        //int changes = 
 
-        Individual newIndividual = this.individual.reproduce(this.population.m); //???
-        this.population.addIndividual(newIndividual);
+        List<Distribuition> newDistribuitions = new ArrayList<>();
+        for (Distribuition d : getEmpire().getDistribuitions()) {
+            newDistribuitions.add(new Distribuition(d)); // Create deep copies <-----
+        }
 
-        this.population.reproduce(this.individual);
+        /* To create deep copy of Distribuition
+        public Distribuition(Distribuition other) {
+            this.planetarySystems = new ArrayList<>(other.planetarySystems);
+        }
+        */
+
+        //List<Distribuition> newDistribuitions = new ArrayList<>(getEmpire().getDistribuitions());
+        int numToRemove = (int) Math.floor((1 - getEmpire().getComfort())*m);
+        Random random = new Random();
+
+        List<Integer> removedSystems = new ArrayList<>();
+        List<Integer> removedFromPatrols = new ArrayList<>();
+
+        for (int i = 0; i < numToRemove; i++) {
+            // Generate random system to remove
+            int p = random.nextInt(m);
+            int k = -1;
+            outerloop:
+            for(Distribuition d : newDistribuitions){
+                k++;
+                Iterator<Integer> iterator = d.planetarySystems.iterator();
+                while(iterator.hasNext()){
+                    int j = iterator.next();
+                    if(j == p){
+                        // Save the removed system and its original patrol
+                        removedSystems.add(j);
+                        removedFromPatrols.add(k);
+                        // Remove the system from the list
+                        iterator.remove();
+                        break outerloop;
+                    }
+                }            
+            }
+        }
+
+        for (int removedSystem : removedSystems) {
+            // Ensure we don't place it back in its original patrol
+            int r = random.nextInt(n-1);
+            if(r >= removedFromPatrols.get(removedSystems.indexOf(removedSystem))){
+                r++;
+            }
+            getEmpire().distribuitions.get(r).planetarySystems.add(removedSystem);
+            //bind.distribuitions.get(r).planetarySystems.add(removedSystem); 
+        }
+                        
+        Empire newEmpire = new Empire(newDistribuitions);
+        population.addEmpire(newEmpire);
+
+        //calculate new reproduce - parent
+        //calculate new events 
 
         System.out.println("Reproduce");
-
-        //Create a new individual based on the parents
-        
 
     }
     
 }
+
+

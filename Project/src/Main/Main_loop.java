@@ -1,9 +1,7 @@
 package Main;
 import DSS.Pec;
 import EP.*;
-import PA.*;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+import PA.MatrixC;
 
 
 /**********************************************************************
@@ -28,10 +26,9 @@ public class Main_loop{
     	double maxSimTime = 500;
         double currentTime = 0;
 
-        ArrayList<Distribution> initialDistributions = new ArrayList<>();
-        ArrayList<Integer> planetarySystems = new ArrayList<>();
-        //Initialize population
-    	Population population = new Population(numberInitialIndividuals, numberPatrols, numberPlanetarySystems);
+        MatrixC matrixC = MatrixC.getInstance(3, 5);
+
+    	Population population = Population.getInstance(initialIndividuals, numberPatrols, numberPlanetarySystems);
         //For cycle - add initial individuals
         for (int i = 0; i< numberInitialIndividuals; i++){
             for (int j = 0; j< numberPatrols; j++){

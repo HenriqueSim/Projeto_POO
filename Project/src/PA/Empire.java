@@ -1,6 +1,7 @@
 package PA;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 
 /*********************************************
@@ -26,6 +27,14 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
+    public Empire(int nPatrols){
+        this.matrix = MatrixC.getInstance();
+        this.distributions = new ArrayList<Distribution>();
+        initializeDistributionsRandom();
+        this.comfort = 0;
+        this.nPatrols = nPatrols;
+    }
+
 
 
     public int calculateComfort(){
@@ -43,6 +52,22 @@ public class Empire implements Solution{
 
         //Calculate the comfort of the empire
         return this.comfort = t_min/tz;
+    }
+
+
+    public void initializeDistributionsRandom(){
+        int nPlanetarySystems = 0;      //Number of planetary systems for the specific distribution
+        int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
+        Random rand = new Random();
+        for (int i = 0; i < this.nPatrols; i++){
+            if (i == this.nPatrols - 1){
+                nPlanetarySystems = 10 - sumPlanetarySystems;
+            }
+            else{
+                sumPlanetarySystems += nPlanetarySystems = rand.nextInt(10 - sumPlanetarySystems);
+            }
+            this.distributions.add(new Distribution(i, nPlanetarySystems));
+        }
     }
 
     public int getComfort(){

@@ -1,13 +1,11 @@
 package EP;
 
-public class Individual {
+public abstract class Individual { 
     
     //private Matrix matrix;  
-    private double fitness;
+    private double comfort;
     private ArrayList<Distribuition> distribuitions;
-    //private int n; // Number of patrols
-    //private int m; // Number of planetary systems
-    private int tz = 0; // Cost of the most time consuming patrol
+    private int tz = 0; // Cost of the most m consuming patrol
 
     public Individual(double t_min, List<Distribuition> distribuitions){
         
@@ -47,37 +45,21 @@ public class Individual {
 
 
     public double calculateDeath(int mu){
-        double time = 0;
-        time = (1 - log(1 - this.fitness))*mu;
-        return time;
+        double m = 0;
+        m = (1 - log(1 - this.fitness))*mu;
+        return m;
     }
 
     public double calculateReproduction(int ro){
-        double time = 0;
-        time = (1 - log(this.fitness))*ro;
-        return time;
+        double m = 0;
+        m = (1 - log(this.fitness))*ro;
+        return m;
     }
 
     public double calculateMutation(int sigma){
-        double time = 0;
-        time = (1 - log(this.fitness))*sigma;
-        return time;
+        double m = 0;
+        m = (1 - log(this.fitness))*sigma;
+        return m;
     }
-
-    public Individual reproduce(Individual ind){
-        // Create a new individual
-        return new Individual();
-
-    }
-    /*  
-    public createEvents(int nu, int ro){
-        // Create events
-        double time = 0;
-        time = (1 - log(1 - this.fitness))*nu;
-    
-        Event death = new Death(time);
-    
-    }
-    */
 
 }
