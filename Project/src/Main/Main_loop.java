@@ -30,12 +30,13 @@ public class Main_loop{
 
         ArrayList<Distribution> initialDistributions = new ArrayList<>();
         ArrayList<Integer> planetarySystems = new ArrayList<>();
-
+        //Initialize population
     	Population population = new Population(numberInitialIndividuals, numberPatrols, numberPlanetarySystems);
         //For cycle - add initial individuals
         for (int i = 0; i< numberInitialIndividuals; i++){
             for (int j = 0; j< numberPatrols; j++){
                 initialDistributions.add(new Distribution(j,planetarySystems,)); ///???
+                //TODO
             }
         }
         //Initialize PEC
