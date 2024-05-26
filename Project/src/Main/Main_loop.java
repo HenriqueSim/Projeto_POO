@@ -32,7 +32,7 @@ public class Main_loop{
         //For cycle - add initial individuals
         for (int i = 0; i< numberInitialIndividuals; i++){
             for (int j = 0; j< numberPatrols; j++){
-                initialDistributions.add(new Distribution(j,planetarySystems,)); ///???
+                //initialDistributions.add(new Distribution(j,planetarySystems,)); ///???
                 //TODO
             }
         }
