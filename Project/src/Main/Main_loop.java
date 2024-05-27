@@ -26,11 +26,15 @@ public class Main_loop{
         int numberPlanetarySystems = 5;
     	double maxSimTime = 500;
         double currentTime = 0;
+        int mu = 1;
+        int ro = 1;
+        int sigma = 1;
 
 
         MatrixC matrixC = MatrixC.getInstance(3, 5);
 
-    	Population population = Population.getInstance(epidemicThreshold);
+    	Population population = Population.getInstance();
+        //population.setConstants(epidemicThreshold, numberPlanetarySystems, numberPatrols, mu, ro, sigma);
         
         //Create initial individuals and add them to the population
         for (int i = 0; i < numberInitialIndividuals; i++){
@@ -63,7 +67,7 @@ public class Main_loop{
 
         //Simulation loop
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
-            if (population.getNumberInd() == epidemicThreshold){
+            if (population.getN_ind() == epidemicThreshold){
                 //EPIDEMIC TODO
             }
             IEvent nextEvent = pec.nextEvent();

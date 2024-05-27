@@ -22,49 +22,60 @@ public class Population {
     private ArrayList<Individual> individuals;
     private int m;
     private int n;
-    private int mu;
-    private int ro;
-    private int sigma;
+    public int mu;
+    public int ro;
+    public int sigma;
     private int n_ind;
+
 
     private static Population instance;
 
     // Step 2: Make the constructor private to prevent instantiation from other classes
-    private Population( int nMaxIndividuals) {
-
-        this.individuals = new ArrayList<Individual>(nMaxIndividuals);
-        //createPopulation(v);
+    private Population() {
     }
 
     // Step 3: Provide a public static method to get the instance
-    public static Population getInstance(int nMaxIndividuals) {
+    public static Population getInstance() {
         if (instance == null) {
-            instance = new Population(nMaxIndividuals);
+            instance = new Population();
         }
         return instance;
     }
 
-    public void setN(int n){
+    public void setConstants(int nMaxIndividuals, int m, int n, int mu, int ro, int sigma){
+        this.individuals = new ArrayList<Individual>(nMaxIndividuals);
+        this.m = m;
         this.n = n;
+        this.mu = mu;
+        this.ro = ro;
+        this.sigma = sigma;
     }
 
     public int getN(){
             return this.n;
     }
 
-    public void setM(int m){
-        this.m = m;
-    }
-
     public int getM(){
         return this.m;
+    }
+
+    public int getMu(){
+        return this.mu;
+    }
+
+    public int getRo(){
+        return this.ro;
+    }
+
+    public int getSigma(){
+        return this.sigma;
     }
 
     public int getN_ind(){
         return this.n_ind;
     }
 
-    public void setIndividuals(ArrayList<Empire> individuals) {
+    public void setIndividuals(ArrayList<Individual> individuals) {
         this.individuals = individuals;
     }
     
@@ -81,28 +92,4 @@ public class Population {
         this.individuals.remove(ind);
         this.n_ind--;
     }
-
-    // public void createPopulation(int v){
-    //     Pec pec = Pec.getInstance();
-
-    //     for (int i = 0; i < v; i++){
-    //         addIndividual(new Individual(new Empire));
-
-    //         Random_Exp randomD = new Random_Exp(this.individuals.get(i).calculateDeath(this.mu));
-    //         Death death = new Death(randomD.getRandom(), this.individuals.get(i));
-    //         pec.addEvent(death);
-
-    //         Random_Exp randomR = new Random_Exp(this.individuals.get(i).calculateReproduce(this.ro));
-    //         Reproduce reproduce = new Reproduce(randomR.getRandom(), this.individuals.get(i));
-    //         if(reproduce.compareTo(death) <= 0){
-	// 	        pec.addEvent(reproduce);
-    //         }
-
-    //         Random_Exp randomM = new Random_Exp(this.individuals.get(i).calculateMutate(this.sigma));
-    //         Mutate mutate = new Mutate(randomM.getRandom(), this.individuals.get(i));
-    //         if(mutate.compareTo(death) <= 0){
-    //             pec.addEvent(mutate);
-    //         }
-    //     }
-    // }
 }

@@ -12,7 +12,7 @@ public class Random_Exp implements Probability_Distribution{
 		this.random = new Random();
 	}
 	
-
+	
         @Override
 	public double getRandom(){
 		double next = random.nextDouble();

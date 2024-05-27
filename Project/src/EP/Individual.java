@@ -1,7 +1,6 @@
 package EP;
 
 import java.util.ArrayList;
-import java.util.List;
 import PA.*;
 
 public class Individual { 
@@ -12,21 +11,17 @@ public class Individual {
     private int tz = 0; // Cost of the most m consuming patrol
 
     public Individual(Solution s){
-        
-        //setDistribuitions();
-        this.solution = s;
-        //setTz();
-        
-        //getComfort(t_min);
+        this.solution = s;    
     }
 
-
-    public void setDistribuitions(List<Distribution> distributions){
-        this.distributions = new ArrayList<>(distributions);
+    public Solution getSolution(){
+        return this.solution;
+    }
+    public void setDistributions(ArrayList<Distribution> distributions){
+        this.distributions = distributions;
     }
     
-    
-    public ArrayList<Distribution> getDistribuitions(){
+    public ArrayList<Distribution> getDistributions(){
         return this.distributions;
     }
 
@@ -50,13 +45,13 @@ public class Individual {
         return m;
     }
 
-    public double calculateReproduction(int ro){
+    public double calculateReproduce(int ro){
         double m = 0;
         m = (1 - Math.log(this.comfort))*ro;
         return m;
     }
 
-    public double calculateMutation(int sigma){
+    public double calculateMutate(int sigma){
         double m = 0;
         m = (1 - Math.log(this.comfort))*sigma;
         return m;

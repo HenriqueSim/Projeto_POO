@@ -2,16 +2,16 @@ package EP;
 
 public class Death extends Event{
 
-    private Empire empire;
+    private Individual individual;
 
-    public Death(int timestamp, Empire empire){
+    public Death(double timestamp, Individual individual){
         super(timestamp);
-        setEmpire(empire);
+        this.individual = individual;
     }
 
     public void execute(){
         Population population = Population.getInstance();
-        population.removeEmpire(this.empire);
+        population.removeIndividual(this.individual);
         System.out.println("Death");
     }
     
