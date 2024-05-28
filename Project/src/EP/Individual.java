@@ -9,6 +9,9 @@ public class Individual {
     private double comfort;
     private ArrayList<Distribution> distributions;
     private int tz = 0; // Cost of the most m consuming patrol
+    private Event death;
+    private Event reproduce;
+    private Event mutate;
 
     public Individual(Solution s){
         this.solution = s;    
@@ -23,6 +26,28 @@ public class Individual {
     
     public ArrayList<Distribution> getDistributions(){
         return this.distributions;
+    }
+
+    public void setDeath(Event death){
+        this.death = death;
+    }
+    public void setReproduce(Event reproduce){
+        this.reproduce = reproduce;
+    }
+    public void setMutate(Event mutate){
+        this.mutate = mutate;
+    }
+    
+    public Event getDeath(){
+        return this.death;
+    }
+
+    public Event getReproduce(){
+        return this.reproduce;
+    }
+
+    public Event getMutate(){
+        return this.mutate;
     }
 
     public void setTz(){

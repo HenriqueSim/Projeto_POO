@@ -75,6 +75,7 @@ public class Mutate extends Event{
         Reproduce mutate = new Reproduce(randomM.getRandom(), getIndividual());
         if (mutate.getTimestamp() <= this.deathTimeStamp) {
             pec.addEvent(mutate);
+            individual.setMutate(mutate);
         }
 
         

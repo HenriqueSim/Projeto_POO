@@ -59,18 +59,6 @@ public class Population {
         return this.m;
     }
 
-    public int getMu(){
-        return this.mu;
-    }
-
-    public int getRo(){
-        return this.ro;
-    }
-
-    public int getSigma(){
-        return this.sigma;
-    }
-
     public int getN_ind(){
         return this.n_ind;
     }

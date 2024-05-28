@@ -1,5 +1,6 @@
 package EP;
 
+import DSS.Pec;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -22,6 +23,7 @@ public class Epidemic {
 
         // List to hold survivors
         ArrayList<Individual> survivors = new ArrayList<>();
+        ArrayList<Individual> dead = new ArrayList<>();
 
         // Automatically survive top 5
         for (int i = 0; i < Math.min(5, individuals.size()); i++) {
@@ -38,10 +40,24 @@ public class Epidemic {
             if (random.nextDouble() < probabilityOfSurvival) {
                 survivors.add(individual);
             }
+            else {
+                dead.add(individual);
+            }
         }
+
+        Pec pec = Pec.getInstance();
+
+        /* for(Individual individual : dead){
+            pec.removeEvent(individual.getDeath());
+            pec.removeEvent(individual.getReproduce());
+            pec.removeEvent(individual.getMutate());
+        } */
+
 
         // Update population with survivors
         population.setIndividuals(survivors);
     }
 }
+
+
 

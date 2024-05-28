@@ -102,23 +102,27 @@ public class Reproduce extends Event {
         Reproduce reproduce0 = new Reproduce(randomR0.getRandom(), getIndividual());
         if (reproduce0.getTimestamp() <= this.deathTimeStamp) {
             pec.addEvent(reproduce0);
+            individual.setReproduce(reproduce0);
         }
 
         // calculate new events
         Random_Exp randomD = new Random_Exp(newIndividual.calculateDeath(population.mu));
         Death death = new Death(randomD.getRandom(), newIndividual);
         pec.addEvent(death);
+        individual.setDeath(death); // ------------------------------
 
         Random_Exp randomR = new Random_Exp(newIndividual.calculateReproduce(population.ro));
         Reproduce reproduce = new Reproduce(randomR.getRandom(), newIndividual, death.getTimestamp());
         if (reproduce.compareTo(death) <= 0) {
             pec.addEvent(reproduce);
+            individual.setReproduce(reproduce); // ------------------------------
         }
 
         Random_Exp randomM = new Random_Exp(newIndividual.calculateMutate(population.sigma));
         Mutate mutate = new Mutate(randomM.getRandom(), newIndividual, death.getTimestamp());
         if (mutate.compareTo(death) <= 0) {
             pec.addEvent(mutate);
+            individual.setMutate(mutate); // ------------------------------
         }
 
         System.out.println("Reproduce");
