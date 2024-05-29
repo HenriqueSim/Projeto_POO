@@ -46,12 +46,12 @@ public class Pec {
     }
     
     //Remove event
-    public IEvent removeEvent() {
-        return pendingEvents.remove();
+    public void removeEvent(IEvent event) {
+        pendingEvents.remove(event);
     }
     
     //Check if there are pending events
-    public boolean hasPendingEvents( ) {
+    public boolean hasPendingEvents() {
     	return !pendingEvents.isEmpty();
     }
     

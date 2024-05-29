@@ -47,11 +47,11 @@ public class Epidemic {
 
         Pec pec = Pec.getInstance();
 
-        /* for(Individual individual : dead){
+         for(Individual individual : dead){
             pec.removeEvent(individual.getDeath());
             pec.removeEvent(individual.getReproduce());
             pec.removeEvent(individual.getMutate());
-        } */
+        } 
 
 
         // Update population with survivors
