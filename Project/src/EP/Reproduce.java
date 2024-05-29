@@ -1,11 +1,7 @@
 package EP;
 
 import DSS.*;
-import PA.*;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Random;
+
 
 public class Reproduce extends Event {
 
@@ -34,13 +30,6 @@ public class Reproduce extends Event {
     public void execute() {
 
         Population population = Population.getInstance();
-
-        int n = population.getN();
-        int m = population.getM();
-
-        
-
-        
 
         Individual newIndividual = new Individual(this.individual);
 

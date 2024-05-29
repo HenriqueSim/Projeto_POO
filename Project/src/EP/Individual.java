@@ -17,18 +17,13 @@ public class Individual {
     // Copy constructor
     public Individual(Individual i) {
         // Assuming Solution and Event have copy constructors
-        this.solution = i.getSolution();
+        this.solution = i.getSolution().deepCopy();
         this.comfort = i.getComfort();
-        
-        if (i.getDeath() != null) {
-            this.death = new Event(i.getDeath());
-        }
-        if (i.getReproduce() != null) {
-            this.reproduce = new Event(i.getReproduce());
-        }
-        if (i.getMutate() != null) {
-            this.mutate = new Event(i.getMutate());
-        }
+    }
+
+    public void mutate(){
+        this.solution = this.solution.mutate();
+        this.comfort = this.solution.calculateComfort();
     }
 
     public Solution getSolution(){

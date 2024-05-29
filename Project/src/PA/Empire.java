@@ -2,9 +2,11 @@ package PA;
 
 import EP.Solution;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 
 /*********************************************
@@ -55,25 +57,6 @@ public class Empire implements Solution{
         return new Empire(this); // Assuming a copy constructor exists in Empire
     }
 
-
-
-    public double calculateComfort(){
-
-        double tz = 0;
-        double t_min = this.matrix.getT_min();
-        double t_aux = 0;
-
-        //Calculate the cost of the most time consuming patrol
-        for (int i = 0; i < this.nPatrols; i++){
-            if (tz < (t_aux = this.distributions.get(i).getCost())) {
-                tz = t_aux;
-            }
-        }
-
-        //Calculate the comfort of the empire
-        return t_min/tz;
-    }
-
     public void reproduceEmpire(){
         int m = this.nPlanetarySystems;
         int n = this.nPatrols;
@@ -85,9 +68,16 @@ public class Empire implements Solution{
         List<Integer> removedSystems = new ArrayList<>();
         List<Integer> removedFromPatrols = new ArrayList<>();
         
+        Set<Integer> usedNumbers = new HashSet<>();
+
         for (int i = 0; i < numToRemove; i++) {
                 // Generate random system to remove
-                int p = random.nextInt(m);
+                int p;
+                do {
+                    p = random.nextInt(m);
+                } while (usedNumbers.contains(p));
+                
+                usedNumbers.add(p);
                 int k = -1;
                 innerloop: for (Distribution d : this.distributions) {
                     k++;
@@ -110,12 +100,42 @@ public class Empire implements Solution{
             int originalPatrol = removedFromPatrols.get(removedSystems.indexOf(removedSystem));
             int r = originalPatrol;
             while (r == originalPatrol){
-                r = random.nextInt(n - 1);
+                r = random.nextInt(n);
             } 
             this.distributions.get(r).planetarySystems.add(removedSystem);
         }
     }
 
+    public Solution mutate(){
+        Random random = new Random();
+        int nMutations = random.nextInt(this.nPlanetarySystems);
+        int nPatrols = this.nPatrols;
+        int nPlanetarySystems = this.nPlanetarySystems;
+        int p;
+        int r;
+        for (int i = 0; i < nMutations; i++){
+            p = random.nextInt(nPlanetarySystems);
+            r = random.nextInt(nPatrols);
+            this.distributions.get(r).planetarySystems.add(p);
+        }
+        return this;
+    }
+
+    public double calculateComfort(){
+        double tz = 0;
+        double t_min = this.matrix.getT_min();
+        double t_aux = 0;
+
+        //Calculate the cost of the most time consuming patrol
+        for (int i = 0; i < this.nPatrols; i++){
+            if (tz < (t_aux = this.distributions.get(i).getCost())) {
+                tz = t_aux;
+            }
+        }
+
+        //Calculate the comfort of the empire
+        return t_min/tz;
+    }
 
     private void initializeDistributionsRandom(){
         int nElements;      //Number of planetary systems for the specific distribution

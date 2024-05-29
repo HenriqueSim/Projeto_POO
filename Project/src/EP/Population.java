@@ -1,11 +1,7 @@
 package EP;
 
 import java.util.ArrayList;
-import java.util.Random;
 
-import DSS.Pec;
-import DSS.Random_Exp;
-import PA.*;
 
 /*********************************************
  * Class Population
