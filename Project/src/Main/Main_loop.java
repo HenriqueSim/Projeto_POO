@@ -1,8 +1,10 @@
 package Main;
 import DSS.Pec;
+import DSS.Probability_Distribution;
+import DSS.Random_Exp;
 import EP.*;
-import PA.MatrixC;
 import PA.Empire;
+import PA.MatrixC;
 
 
 /**********************************************************************
@@ -30,45 +32,47 @@ public class Main_loop{
         int ro = 1;
         int sigma = 1;
 
+        Epidemic epidemic;
 
-        MatrixC matrixC = MatrixC.getInstance(3, 5);
+        MatrixC matrixC = MatrixC.getInstance(numberPatrols, numberPlanetarySystems);
 
-    	Population population = Population.getInstance();
-        //population.setConstants(epidemicThreshold, numberPlanetarySystems, numberPatrols, mu, ro, sigma);
-        
-        //Create initial individuals and add them to the population
-        for (int i = 0; i < numberInitialIndividuals; i++){
-            population.addIndividual(new Individual(new Empire(numberPatrols, numberPlanetarySystems)));
-        }
-        //For cycle - add initial individuals
-        for (int i = 0; i< numberInitialIndividuals; i++){
-            for (int j = 0; j< numberPatrols; j++){
-                //initialDistributions.add(new Distribution(j,planetarySystems,)); ///???
-                //TODO
-            }
-        }
         //Initialize PEC
         Pec pec = Pec.getInstance();
 
-        //Add initial events
-            //Calculate Reproduce, Death and Mutate for each of the initial individuals (empires)
-            for (int i = 0; i < numberInitialIndividuals; i++){
-                //Reproduce
-                //Death
-                //Mutate
-                    //check which events to add
-                        //add all events before death:
-                        //if death time > reproduce time:
-                            //add reproduce
-                        //if death time > mutation time:
-                            //add mutation
-                        //add death
+    	Population population = Population.getInstance();
+        population.setConstants(epidemicThreshold, numberPlanetarySystems, numberPatrols, mu, ro, sigma);
+        
+        //Create initial individuals and add them to the population
+        Individual ind;
+        for (int i = 0; i < numberInitialIndividuals; i++){
+            population.addIndividual(ind = new Individual(new Empire(numberPatrols, numberPlanetarySystems)));
+            ind.calculateDeath(mu);
+            // calculate new events
+            Probability_Distribution randomD = new Random_Exp(ind.calculateDeath(population.mu));
+            Death death = new Death(randomD.getRandom(), ind);
+            pec.addEvent(death);
+            ind.setDeath(death); // ------------------------------
+
+            Random_Exp randomR = new Random_Exp(ind.calculateReproduce(population.ro));
+            Reproduce reproduce = new Reproduce(randomR.getRandom(), ind, death.getTimestamp());
+            if (reproduce.compareTo(death) <= 0) {
+                pec.addEvent(reproduce);
+                ind.setReproduce(reproduce); // ------------------------------
+            }
+
+            Random_Exp randomM = new Random_Exp(ind.calculateMutate(population.sigma));
+            Mutate mutate = new Mutate(randomM.getRandom(), ind, death.getTimestamp());
+            if (mutate.compareTo(death) <= 0) {
+                pec.addEvent(mutate);
+                ind.setMutate(mutate); // ------------------------------
+            }
+
             }
 
         //Simulation loop
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
-            if (population.getN_ind() == epidemicThreshold){
-                //EPIDEMIC TODO
+            if (population.getN_ind() > epidemicThreshold){
+                epidemic = new Epidemic();
             }
             IEvent nextEvent = pec.nextEvent();
             currentTime = ((Event) nextEvent).getTimestamp();

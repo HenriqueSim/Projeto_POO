@@ -1,12 +1,13 @@
 package DSS;
 
-import EP.IEvent;
 import EP.Event;
+import EP.IEvent;
 import java.util.PriorityQueue;
 
 //Implements Pending Event Container using Singleton pattern
 
 public class Pec {
+    private double maxSimTime;
 
     private static Pec instance;
     
@@ -25,15 +26,28 @@ public class Pec {
     	}
     	return instance;
     }
+
+    //
+    public void setMaxSimTime(double maxSimTime){
+        this.maxSimTime=maxSimTime;
+    }
     
     //Add event
     public void addEvent(IEvent event) {
-    	pendingEvents.offer(event);
+        if (((Event) event).getTimestamp() <= maxSimTime){
+    	    pendingEvents.offer(event);
+        }
+        
     }
     
     //Next event
     public IEvent nextEvent() {
     	return pendingEvents.poll();
+    }
+    
+    //Remove event
+    public IEvent removeEvent() {
+        return pendingEvents.remove();
     }
     
     //Check if there are pending events

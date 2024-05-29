@@ -2,10 +2,10 @@ package EP;
 
 import DSS.*;
 import PA.*;
-import java.util.Random;
-import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
 
 public class Reproduce extends Event {
 
@@ -109,20 +109,20 @@ public class Reproduce extends Event {
         Random_Exp randomD = new Random_Exp(newIndividual.calculateDeath(population.mu));
         Death death = new Death(randomD.getRandom(), newIndividual);
         pec.addEvent(death);
-        individual.setDeath(death); // ------------------------------
+        newIndividual.setDeath(death); // ------------------------------
 
         Random_Exp randomR = new Random_Exp(newIndividual.calculateReproduce(population.ro));
         Reproduce reproduce = new Reproduce(randomR.getRandom(), newIndividual, death.getTimestamp());
         if (reproduce.compareTo(death) <= 0) {
             pec.addEvent(reproduce);
-            individual.setReproduce(reproduce); // ------------------------------
+            newIndividual.setReproduce(reproduce); // ------------------------------
         }
 
         Random_Exp randomM = new Random_Exp(newIndividual.calculateMutate(population.sigma));
         Mutate mutate = new Mutate(randomM.getRandom(), newIndividual, death.getTimestamp());
         if (mutate.compareTo(death) <= 0) {
             pec.addEvent(mutate);
-            individual.setMutate(mutate); // ------------------------------
+            newIndividual.setMutate(mutate); // ------------------------------
         }
 
         System.out.println("Reproduce");

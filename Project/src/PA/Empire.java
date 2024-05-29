@@ -1,9 +1,8 @@
 package PA;
 
+import EP.Solution;
 import java.util.ArrayList;
 import java.util.Random;
-
-import EP.Solution;
 
 
 /*********************************************
@@ -33,7 +32,7 @@ public class Empire implements Solution{
     public Empire(int nPatrols, int nPlanetarySystems){
         this.matrix = MatrixC.getInstance();
         this.nPlanetarySystems = nPlanetarySystems;
-        this.distributions = new ArrayList<Distribution>();
+        this.distributions = new ArrayList<>();
         this.nPatrols = nPatrols;
         initializeDistributionsRandom();
         this.comfort = calculateComfort();
@@ -41,6 +40,7 @@ public class Empire implements Solution{
 
 
 
+    @Override
     public int calculateComfort(){
 
         int tz = 0;
@@ -59,8 +59,8 @@ public class Empire implements Solution{
     }
 
 
-    public void initializeDistributionsRandom(){
-        int nElements = 0;      //Number of planetary systems for the specific distribution
+    private void initializeDistributionsRandom(){
+        int nElements;      //Number of planetary systems for the specific distribution
         int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
         Random rand = new Random();
         for (int i = 0; i < this.nPatrols; i++){
