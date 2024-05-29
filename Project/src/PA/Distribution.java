@@ -50,4 +50,25 @@ public class Distribution {
     public int getCost(){
         return cost;
     }
+
+    public int getPatrolID(){
+        return patrolID;
+    }
+
+    public ArrayList<Integer> getPlanetarySystems(){
+        return planetarySystems;
+    }
+
+    public void setPlanetarySystems(ArrayList<Integer> planetarySystems){
+        this.planetarySystems = planetarySystems;
+    }
+
+    public void setCost(int cost){
+        this.cost = cost;
+    }
+
+    public void setPatrolID(int patrolID){
+        this.patrolID = patrolID;
+    }
+
 }

@@ -8,9 +8,27 @@ public class Individual {
     private Event reproduce;
     private Event mutate;
 
+    // Constructor
     public Individual(Solution s){
         this.solution = s;
         this.comfort = this.solution.calculateComfort();    
+    }
+
+    // Copy constructor
+    public Individual(Individual i) {
+        // Assuming Solution and Event have copy constructors
+        this.solution = i.getSolution();
+        this.comfort = i.getComfort();
+        
+        if (i.getDeath() != null) {
+            this.death = new Event(i.getDeath());
+        }
+        if (i.getReproduce() != null) {
+            this.reproduce = new Event(i.getReproduce());
+        }
+        if (i.getMutate() != null) {
+            this.mutate = new Event(i.getMutate());
+        }
     }
 
     public Solution getSolution(){
