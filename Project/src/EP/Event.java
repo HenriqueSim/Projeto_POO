@@ -1,8 +1,6 @@
 package EP;
 
-import java.lang.Comparable;
-
-public abstract class Event implements Comparable<IEvent> , IEvent{
+public abstract class Event implements IEvent{
 
     private double timestamp;
 

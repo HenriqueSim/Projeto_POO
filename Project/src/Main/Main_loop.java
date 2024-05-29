@@ -25,7 +25,7 @@ public class Main_loop{
     	int numberInitialIndividuals = 5;
     	int epidemicThreshold = 8;
         int numberPatrols = 3;
-        int numberPlanetarySystems = 8 ;
+        int numberPlanetarySystems = 5 ;
     	double maxSimTime = 500;
         double currentTime = 0;
         int mu = 1;
