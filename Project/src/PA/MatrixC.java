@@ -100,7 +100,7 @@ public class MatrixC implements Cost{
     public void initializeMatrixRandom() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                matrix[i][j] = (int) (Math.random() * 100);
+                matrix[i][j] = (int) (Math.random() * 10);
             }
         }
     }
