@@ -18,7 +18,7 @@ public class Mutate extends Event{
         setIndividual(individual);
     }
 
-        public Mutate(double timestamp, Individual individual) {
+    public Mutate(double timestamp, Individual individual) {
         super(timestamp);
         setIndividual(individual);
         //System.out.println("Reproduce" + " " + individual + " " + timestamp);
@@ -43,7 +43,7 @@ public class Mutate extends Event{
         Pec pec = Pec.getInstance();
 
         Random_Exp randomM = new Random_Exp(this.individual.calculateMutate(population.sigma));
-        Mutate mutate = new Mutate(randomM.getRandom(), this.individual);
+        Mutate mutate = new Mutate(getTimestamp() + randomM.getRandom(), this.individual);
         if (mutate.getTimestamp() <= this.deathTimeStamp) {
             pec.addEvent(mutate);
             individual.setMutate(mutate);

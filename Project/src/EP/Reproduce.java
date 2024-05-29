@@ -39,7 +39,7 @@ public class Reproduce extends Event {
 
         // calculate new reproduce - parent (verify if it is post to death)
         Random_Exp randomR0 = new Random_Exp(getIndividual().calculateReproduce(population.ro));
-        Reproduce reproduce0 = new Reproduce(randomR0.getRandom(), getIndividual());
+        Reproduce reproduce0 = new Reproduce(getTimestamp() + randomR0.getRandom(), getIndividual());
         if (reproduce0.getTimestamp() <= this.deathTimeStamp) {
             pec.addEvent(reproduce0);
             individual.setReproduce(reproduce0);
@@ -47,19 +47,19 @@ public class Reproduce extends Event {
 
         // calculate new events
         Random_Exp randomD = new Random_Exp(newIndividual.calculateDeath(population.mu));
-        Death death = new Death(randomD.getRandom(), newIndividual);
+        Death death = new Death(getTimestamp() + randomD.getRandom(), newIndividual);
         pec.addEvent(death);
         newIndividual.setDeath(death); // ------------------------------
 
         Random_Exp randomR = new Random_Exp(newIndividual.calculateReproduce(population.ro));
-        Reproduce reproduce = new Reproduce(randomR.getRandom(), newIndividual, death.getTimestamp());
+        Reproduce reproduce = new Reproduce(getTimestamp() + randomR.getRandom(), newIndividual, death.getTimestamp());
         if (reproduce.compareTo(death) <= 0) {
             pec.addEvent(reproduce);
             newIndividual.setReproduce(reproduce); // ------------------------------
         }
 
         Random_Exp randomM = new Random_Exp(newIndividual.calculateMutate(population.sigma));
-        Mutate mutate = new Mutate(randomM.getRandom(), newIndividual, death.getTimestamp());
+        Mutate mutate = new Mutate(getTimestamp() + randomM.getRandom(), newIndividual, death.getTimestamp());
         if (mutate.compareTo(death) <= 0) {
             pec.addEvent(mutate);
             newIndividual.setMutate(mutate); // ------------------------------
