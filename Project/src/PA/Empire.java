@@ -107,17 +107,33 @@ public class Empire implements Solution{
     }
 
     public Solution mutate(){
+
+        int m = this.nPlanetarySystems;
+        int n = this.nPatrols;
+        //generate r = random 1--m
         Random random = new Random();
-        int nMutations = random.nextInt(this.nPlanetarySystems);
-        int nPatrols = this.nPatrols;
-        int nPlanetarySystems = this.nPlanetarySystems;
-        int p;
-        int r;
-        for (int i = 0; i < nMutations; i++){
-            p = random.nextInt(nPlanetarySystems);
-            r = random.nextInt(nPatrols);
-            this.distributions.get(r).planetarySystems.add(p);
+        int p = random.nextInt(m);
+        int j = -1;
+
+        //see which distriuition has r and remove from distribuition
+        outerloop:
+        for(Distribution d : this.distributions){
+            j++;
+            Iterator<Integer> iterator = d.planetarySystems.iterator();
+            while (iterator.hasNext()) {
+                int i = iterator.next();
+                if (i == p) {
+                    iterator.remove();  // Correct way to remove while iterating
+                    break outerloop;
+                }
+            }
         }
+        // add to new distribuition --> newDistribuition
+        int r = random.nextInt(n);
+        while(r == j){
+            r = random.nextInt(n);
+        }
+        this.distributions.get(r).planetarySystems.add(p);
         return this;
     }
 
