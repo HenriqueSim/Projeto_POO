@@ -38,60 +38,11 @@ public class Reproduce extends Event {
         int n = population.getN();
         int m = population.getM();
 
-        ArrayList<Distribution> newDistributions = new ArrayList<>(n);
-        int id = 0;
-        for (Distribution d : getIndividual().getDistributions()) {
-            newDistributions.add(new Distribution(id, d.planetarySystems)); // Create deep copies <-----
-            id++;
-        }
+        
 
-        /*
-         * To create deep copy of Distribuitin
-         * public Distribuitin(Distribuitin other) {
-         * this.planetarySystems = new ArrayList<>(other.planetarySystems);
-         * }
-         */
+        
 
-        // List<Distribuitin> newDistribuitins = new
-        // ArrayList<>(getIndividual().getDistribuitins());
-        int numToRemove = (int) Math.floor((1 - getIndividual().getComfort()) * m);
-        Random random = new Random();
-
-        List<Integer> removedSystems = new ArrayList<>();
-        List<Integer> removedFromPatrols = new ArrayList<>();
-
-        for (int i = 0; i < numToRemove; i++) {
-            // Generate random system to remove
-            int p = random.nextInt(m);
-            int k = -1;
-            outerloop: for (Distribution d : newDistributions) {
-                k++;
-                Iterator<Integer> iterator = d.planetarySystems.iterator();
-                while (iterator.hasNext()) {
-                    int j = iterator.next();
-                    if (j == p) {
-                        // Save the removed system and its original patrol
-                        removedSystems.add(j);
-                        removedFromPatrols.add(k);
-                        // Remove the system from the list
-                        iterator.remove();
-                        break outerloop;
-                    }
-                }
-            }
-        }
-
-        Individual newIndividual = new Individual(new Empire(newDistributions, n));
-
-        for (int removedSystem : removedSystems) {
-            // Ensure we don't place it back in its original patrol
-            int r = random.nextInt(n - 1);
-            if (r >= removedFromPatrols.get(removedSystems.indexOf(removedSystem))) {
-                r++;
-            }
-            newIndividual.getDistributions().get(r).planetarySystems.add(removedSystem);
-            // bind.distribuitions.get(r).planetarySystems.add(removedSystem);
-        }
+        Individual newIndividual = new Individual(this.individual);
 
         population.addIndividual(newIndividual);
 

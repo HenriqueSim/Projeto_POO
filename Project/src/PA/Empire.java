@@ -2,6 +2,8 @@ package PA;
 
 import EP.Solution;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Random;
 
 
@@ -38,6 +40,21 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
+    //Copy constructor
+    private Empire(Empire e){
+        this.matrix = e.matrix;
+        this.nPlanetarySystems = e.getNPlanetarySystems();
+        this.nPatrols = e.getNPatrols();
+        this.distributions = new ArrayList<>(e.getDistributions().size());
+        reproduceEmpire();
+        this.comfort = e.comfort;
+    }
+
+    public Solution deepCopy() {
+        // Create and return a deep copy of the current Empire instance
+        return new Empire(this); // Assuming a copy constructor exists in Empire
+    }
+
 
 
     public double calculateComfort(){
@@ -55,6 +72,48 @@ public class Empire implements Solution{
 
         //Calculate the comfort of the empire
         return t_min/tz;
+    }
+
+    public void reproduceEmpire(){
+        int m = this.nPlanetarySystems;
+        int n = this.nPatrols;
+        // List<Distribuitin> newDistribuitins = new
+        // ArrayList<>(getIndividual().getDistribuitins());
+        int numToRemove = (int) Math.floor((1 - this.comfort) * m);
+        Random random = new Random();
+
+        List<Integer> removedSystems = new ArrayList<>();
+        List<Integer> removedFromPatrols = new ArrayList<>();
+        
+        for (int i = 0; i < numToRemove; i++) {
+                // Generate random system to remove
+                int p = random.nextInt(m);
+                int k = -1;
+                innerloop: for (Distribution d : this.distributions) {
+                    k++;
+                    Iterator<Integer> iterator = d.planetarySystems.iterator();
+                    while (iterator.hasNext()) {
+                        int j = iterator.next();
+                        if (j == p) {
+                            // Save the removed system and its original patrol
+                            removedSystems.add(j);
+                            removedFromPatrols.add(k);
+                            // Remove the system from the list
+                            iterator.remove();
+                            break innerloop;
+                        }
+                    }
+                }
+        }
+
+        for (int removedSystem : removedSystems) {
+            int originalPatrol = removedFromPatrols.get(removedSystems.indexOf(removedSystem));
+            int r = originalPatrol;
+            while (r == originalPatrol){
+                r = random.nextInt(n - 1);
+            } 
+            this.distributions.get(r).planetarySystems.add(removedSystem);
+        }
     }
 
 
@@ -75,6 +134,18 @@ public class Empire implements Solution{
 
     public double getComfort(){
         return this.comfort;
+    }
+
+    public ArrayList<Distribution> getDistributions(){
+        return this.distributions;
+    }
+
+    public int getNPlanetarySystems(){
+        return this.nPlanetarySystems;
+    }
+
+    public int getNPatrols(){
+        return this.nPatrols;
     }
 
 
