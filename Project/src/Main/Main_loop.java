@@ -23,12 +23,12 @@ public class Main_loop{
         
     	//Parameters (they should be arguments of the program but im defining them here for now)
     	int numberInitialIndividuals = 5;
-    	int epidemicThreshold = 8;
+    	int epidemicThreshold = 6;
         int numberPatrols = 3;
         int numberPlanetarySystems = 5 ;
     	double maxSimTime = 500;
         double currentTime = 0;
-        int mu = 1;
+        int mu = 2;
         int ro = 1;
         int sigma = 1;
 
@@ -74,11 +74,15 @@ public class Main_loop{
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
             if (population.getN_ind() > epidemicThreshold){
                 epidemic = new Epidemic();
+                System.out.println("EPIDEMIC----------------------------------------");
             }
             IEvent nextEvent = pec.nextEvent();
             currentTime = ((Event) nextEvent).getTimestamp();
+            
             //Execute event
             nextEvent.execute();
+            pec.peekEvent();
+            System.out.println(currentTime);
         }
 
         System.out.println("Simulation Finished at: " + currentTime);

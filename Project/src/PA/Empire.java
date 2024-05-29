@@ -47,7 +47,7 @@ public class Empire implements Solution{
         this.matrix = e.matrix;
         this.nPlanetarySystems = e.getNPlanetarySystems();
         this.nPatrols = e.getNPatrols();
-        this.distributions = new ArrayList<>(e.getDistributions().size());
+        this.distributions = e.getDistributions();
         reproduceEmpire();
         this.comfort = e.comfort;
     }

@@ -49,6 +49,10 @@ public class Pec {
     public void removeEvent(IEvent event) {
         pendingEvents.remove(event);
     }
+
+    public void peekEvent(){
+        System.out.println("Event at top of Pec:" + pendingEvents.peek());
+    }
     
     //Check if there are pending events
     public boolean hasPendingEvents() {
