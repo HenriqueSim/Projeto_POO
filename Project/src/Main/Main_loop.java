@@ -70,6 +70,7 @@ public class Main_loop{
             }
 
         //Simulation loop
+        runsim();
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
             if (population.getN_ind() > epidemicThreshold){
                 epidemic = new Epidemic();
