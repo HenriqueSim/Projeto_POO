@@ -1,7 +1,6 @@
 package EP;
 
 import DSS.*;
-import DSS.Random_Exp;
 
 
 
@@ -18,6 +17,13 @@ public class Mutate extends Event{
         this.deathTimeStamp = deathTimeStamp;
         setIndividual(individual);
     }
+
+        public Mutate(double timestamp, Individual individual) {
+        super(timestamp);
+        setIndividual(individual);
+        //System.out.println("Reproduce" + " " + individual + " " + timestamp);
+    }
+
         
     void setIndividual(Individual individual) {
         this.individual = individual;
@@ -37,13 +43,12 @@ public class Mutate extends Event{
         Pec pec = Pec.getInstance();
 
         Random_Exp randomM = new Random_Exp(this.individual.calculateMutate(population.sigma));
-        Reproduce mutate = new Reproduce(randomM.getRandom(), this.individual);
+        Mutate mutate = new Mutate(randomM.getRandom(), this.individual);
         if (mutate.getTimestamp() <= this.deathTimeStamp) {
             pec.addEvent(mutate);
             individual.setMutate(mutate);
         }
 
-        
         System.out.println("Mutate");
     }
     
