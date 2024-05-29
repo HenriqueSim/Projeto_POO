@@ -61,6 +61,7 @@ public class Population {
 
     public void setIndividuals(ArrayList<Individual> individuals) {
         this.individuals = individuals;
+        this.n_ind = individuals.size();
     }
     
     public ArrayList<Individual> getIndividuals() {

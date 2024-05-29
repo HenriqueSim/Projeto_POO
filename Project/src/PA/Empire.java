@@ -156,6 +156,40 @@ public class Empire implements Solution{
     private void initializeDistributionsRandom(){
         int nElements;      //Number of planetary systems for the specific distribution
         int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
+        ArrayList<Integer> usedSystems = new ArrayList<>();
+        
+        int systemId;
+        int j=0;
+        Random rand = new Random();
+        for (int i = 0; i < this.nPatrols; i++){
+            ArrayList<Integer> Systems = new ArrayList<>() ;
+            if (i == this.nPatrols - 1){
+                nElements = this.nPlanetarySystems - sumPlanetarySystems;
+            }
+            else{sumPlanetarySystems += nElements = rand.nextInt(this.nPlanetarySystems - sumPlanetarySystems);}
+            while (j < nElements){
+                systemId=rand.nextInt(this.nPlanetarySystems);
+                if(usedSystems.contains(systemId) == false){
+                    usedSystems.add(systemId);
+                    Systems.add(systemId);
+                    j++;
+                }
+            }
+            j=0;
+            this.distributions.add(new Distribution(i,Systems));
+            //Systems.clear();
+            
+        }
+        /*        for (Distribution d : this.distributions) {
+            System.out.println("patrol " + d.patrolID + d.planetarySystems);
+        } */
+
+    }
+    //
+    /* 
+    private void initializeDistributionsRandom(){
+        int nElements;      //Number of planetary systems for the specific distribution
+        int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
         Random rand = new Random();
         for (int i = 0; i < this.nPatrols; i++){
             if (i == this.nPatrols - 1){
@@ -166,7 +200,7 @@ public class Empire implements Solution{
             }
             this.distributions.add(new Distribution(i, nElements, nPlanetarySystems));
         }
-    }
+    }*/
 
     public double getComfort(){
         return this.comfort;
