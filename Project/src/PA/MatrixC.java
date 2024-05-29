@@ -41,6 +41,7 @@ public class MatrixC implements Cost{
         else {
             initializeMatrixFile();
         }
+        tMin();
     }
 
     public static MatrixC getInstance() {

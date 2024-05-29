@@ -17,7 +17,7 @@ import java.util.Random;
  *********************************************/
 public class Empire implements Solution{
 
-    private int comfort;
+    private double comfort;
     private ArrayList<Distribution> distributions;
     private MatrixC matrix;   //Pointer to the matrix?
     private int nPatrols;
@@ -40,12 +40,11 @@ public class Empire implements Solution{
 
 
 
-    @Override
-    public int calculateComfort(){
+    public double calculateComfort(){
 
-        int tz = 0;
-        int t_min = this.matrix.getT_min();
-        int t_aux = 0;
+        double tz = 0;
+        double t_min = this.matrix.getT_min();
+        double t_aux = 0;
 
         //Calculate the cost of the most time consuming patrol
         for (int i = 0; i < this.nPatrols; i++){
@@ -55,7 +54,7 @@ public class Empire implements Solution{
         }
 
         //Calculate the comfort of the empire
-        return this.comfort = t_min/tz;
+        return t_min/tz;
     }
 
 
@@ -70,11 +69,11 @@ public class Empire implements Solution{
             else{
                 sumPlanetarySystems += nElements = rand.nextInt(this.nPlanetarySystems - sumPlanetarySystems);
             }
-            this.distributions.add(new Distribution(i, nElements));
+            this.distributions.add(new Distribution(i, nElements, nPlanetarySystems));
         }
     }
 
-    public int getComfort(){
+    public double getComfort(){
         return this.comfort;
     }
 

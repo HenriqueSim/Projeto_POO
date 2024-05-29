@@ -2,6 +2,6 @@ package EP;
 
 public interface Solution {
 
-    public int calculateComfort();
+    public double calculateComfort();
     
 }
