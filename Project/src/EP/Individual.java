@@ -1,7 +1,7 @@
 package EP;
 
-import java.util.ArrayList;
 import PA.*;
+import java.util.ArrayList;
 
 public class Individual { 
     
@@ -14,7 +14,8 @@ public class Individual {
     private Event mutate;
 
     public Individual(Solution s){
-        this.solution = s;    
+        this.solution = s;
+        this.comfort = this.solution.calculateComfort();    
     }
 
     public Solution getSolution(){

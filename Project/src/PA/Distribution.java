@@ -32,7 +32,7 @@ public class Distribution {
         this.cost = Icost.calculateCost(id, planetarySystems);
     }
     
-    public Distribution(int id, int nPlanetarySystems){
+    public Distribution(int id, int nPlanetarySystems, int totalPlanetarySystems){
 
         this.patrolID = id;
         this.planetarySystems = new ArrayList<>();
@@ -40,7 +40,7 @@ public class Distribution {
         Random random = new Random();
 
         while (uniqueNumbers.size() < nPlanetarySystems) {
-            uniqueNumbers.add(random.nextInt(10));
+            uniqueNumbers.add(random.nextInt(totalPlanetarySystems));
         }
 
         this.planetarySystems.addAll(uniqueNumbers);

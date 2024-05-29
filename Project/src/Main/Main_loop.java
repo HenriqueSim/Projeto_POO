@@ -25,7 +25,7 @@ public class Main_loop{
     	int numberInitialIndividuals = 5;
     	int epidemicThreshold = 8;
         int numberPatrols = 3;
-        int numberPlanetarySystems = 5;
+        int numberPlanetarySystems = 8 ;
     	double maxSimTime = 500;
         double currentTime = 0;
         int mu = 1;
@@ -38,6 +38,7 @@ public class Main_loop{
 
         //Initialize PEC
         Pec pec = Pec.getInstance();
+        pec.setMaxSimTime(maxSimTime);
 
     	Population population = Population.getInstance();
         population.setConstants(epidemicThreshold, numberPlanetarySystems, numberPatrols, mu, ro, sigma);
@@ -46,7 +47,6 @@ public class Main_loop{
         Individual ind;
         for (int i = 0; i < numberInitialIndividuals; i++){
             population.addIndividual(ind = new Individual(new Empire(numberPatrols, numberPlanetarySystems)));
-            ind.calculateDeath(mu);
             // calculate new events
             Probability_Distribution randomD = new Random_Exp(ind.calculateDeath(population.mu));
             Death death = new Death(randomD.getRandom(), ind);
