@@ -17,8 +17,10 @@ import PA.MatrixC;
  *     event.process();
  *  }
  **********************************************************************/
-public class Main_loop{
 
+
+
+public class Main_loop{
     public static void main(String[] args) {
         
     	//Parameters (they should be arguments of the program but im defining them here for now)
@@ -82,31 +84,8 @@ public class Main_loop{
                 System.out.println("Observation number:" + observationNumber);
                 observationNumber++;
                 nextOutputTime += (maxSimTime/20);
-                System.out.println("    Present instant:                  " + currentTime);
-                System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
-                System.out.println("    Population size:                  " + population.getN_ind());
-                System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
-                System.out.println("    Best distribution of the patrols: " + population.getBestIndividual() + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
-                System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
-                System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
-                population.sortIndividuals();
-                int index =0, aux = 0; 
-                if (population.getBestIndividual()==population.getIndividualByIndex(0)){
-                    index =1;
-                    aux = 1;     
-                }
-                for(; index < Math.min(5+aux, population.getN_ind()); index++){
-                    if(index==aux){
-                System.out.println("    Other candidates distributions:   " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
-                + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
-                +   population.getIndividualByIndex(index).getComfort());
-                }else{  
-                System.out.println("                                      " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
-                + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
-                +   population.getIndividualByIndex(index).getComfort());
-                }  
-        
-                }
+                printOutput(currentTime);
+
             }   
             //System.out.println("Number of Inds:" + population.getN_ind());
             if (population.getN_ind() > epidemicThreshold){
@@ -122,10 +101,45 @@ public class Main_loop{
             //pec.peekEvent();
             
         }
+        System.out.println("Observation number:" + observationNumber);
+        printOutput(currentTime);
 
         System.out.println("Simulation Finished at: " + currentTime);
 
 
     }
 
+    public static void printOutput(double currentTime){
+        Population population = Population.getInstance();
+        Pec pec = Pec.getInstance();
+        System.out.println("    Present instant:                  " + currentTime);
+        System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
+        System.out.println("    Population size:                  " + population.getN_ind());
+        System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
+        System.out.println("    Best distribution of the patrols: " + population.getBestIndividual() + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
+        System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
+        System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
+        population.sortIndividuals();
+        int index =0, aux = 0; 
+        if (population.getBestIndividual()==population.getIndividualByIndex(0)){
+            index =1;
+            aux = 1;     
+        }
+        for(; index < Math.min(5+aux, population.getN_ind()); index++){
+            if(index==aux){
+        System.out.println("    Other candidates distributions:   " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
+        + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
+        +   population.getIndividualByIndex(index).getComfort());
+        }else{  
+        System.out.println("                                      " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
+        + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
+        +   population.getIndividualByIndex(index).getComfort());
+        }  
+
+        }
+        
+    }
+
 }
+
+
