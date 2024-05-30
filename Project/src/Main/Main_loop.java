@@ -28,13 +28,12 @@ public class Main_loop{
         int numberPlanetarySystems = 5 ;
     	double maxSimTime = 40;
         double currentTime = 0;
-        int mu = 2;
+        int mu = 3;
         int ro = 1;
         int sigma = 1;
         double nextOutputTime = currentTime + maxSimTime/20;
 
         int observationNumber = 1;
-        int numberEpidemics = 0;
 
 
         Epidemic epidemic;
@@ -81,17 +80,17 @@ public class Main_loop{
                 System.out.println("Observation number:" + observationNumber);
                 observationNumber++;
                 nextOutputTime += (maxSimTime/20);
-                System.out.println("    Present instant:           " + currentTime);
-                System.out.println("    Number of realized Events: " + pec.getNumberExecutedEvents());
-                System.out.println("    Population size:           " + population.getN_ind());
-                System.out.println("    Number of epidemics:       " + numberEpidemics);
+                System.out.println("    Present instant:                  " + currentTime);
+                System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
+                System.out.println("    Population size:                  " + population.getN_ind());
+                System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
+                System.out.println("    Best distributions of the patrols:" + population.getBestIndividual());
             }
             //System.out.println("Number of Inds:" + population.getN_ind());
             if (population.getN_ind() > epidemicThreshold){
                 //System.out.println("EPIDEMIC----------------------------------------");
                 epidemic = new Epidemic();
                 //System.out.println("Number of Inds after Epidemic:" + population.getN_ind());
-                numberEpidemics++;
             }
             IEvent nextEvent = pec.nextEvent();
             currentTime = ((Event) nextEvent).getTimestamp();

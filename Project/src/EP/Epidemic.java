@@ -7,10 +7,11 @@ import java.util.Comparator;
 import java.util.Random;
 
 public class Epidemic {
-
+    private static int numberEpidemics = 0;
 
     public Epidemic() {
         executeEpidemic();
+        numberEpidemics++;
     }
 
     public void executeEpidemic() {
@@ -56,6 +57,12 @@ public class Epidemic {
 
         // Update population with survivors
         population.setIndividuals(survivors);
+
+        
+    }
+
+    public static int getNumberEpidemics(){
+        return numberEpidemics;
     }
 }
 

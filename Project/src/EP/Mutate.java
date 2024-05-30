@@ -48,8 +48,9 @@ public class Mutate extends Event{
             pec.addEvent(mutate);
             individual.setMutate(mutate);
         }
-
-        System.out.println("Mutate");
+        //Notify population an individual has been changed
+        population.updatedIndividual(this.individual);
+        System.out.println("Mutate "+this.individual);
     }
     
 }

@@ -48,8 +48,9 @@ public class Empire implements Solution{
         this.nPlanetarySystems = e.getNPlanetarySystems();
         this.nPatrols = e.getNPatrols();
         this.distributions = e.getDistributions();
-        reproduceEmpire();
         this.comfort = e.comfort;
+        reproduceEmpire();
+        this.comfort = calculateComfort();
     }
 
     public Solution deepCopy() {
@@ -134,6 +135,7 @@ public class Empire implements Solution{
             r = random.nextInt(n);
         }
         this.distributions.get(r).planetarySystems.add(p);
+        this.comfort = calculateComfort();
         return this;
     }
 

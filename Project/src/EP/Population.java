@@ -22,6 +22,7 @@ public class Population {
     public int ro;
     public int sigma;
     private int n_ind;
+    private Individual bestIndividual; // store best fitted Individual
 
 
     private static Population instance;
@@ -36,6 +37,30 @@ public class Population {
             instance = new Population();
         }
         return instance;
+    }
+
+    public void addIndividual(Individual ind){
+        this.individuals.add(ind);
+        this.n_ind++;
+        //Store the best fitted individual
+        if(this.bestIndividual == null){
+            this.bestIndividual=ind;
+        }
+        else if(this.bestIndividual.getComfort()<ind.getComfort()){
+            this.bestIndividual = ind;
+        }
+    }
+
+    public void removeIndividual(Individual ind){
+        this.individuals.remove(ind);
+        this.n_ind--;
+    }
+
+    public void updatedIndividual(Individual ind){
+        if(this.bestIndividual.getComfort()<ind.getComfort()){
+            this.bestIndividual = ind;
+        }
+        
     }
 
     public void setConstants(int nMaxIndividuals, int m, int n, int mu, int ro, int sigma){
@@ -68,13 +93,10 @@ public class Population {
         return this.individuals;
     }
 
-    public void addIndividual(Individual ind){
-        this.individuals.add(ind);
-        this.n_ind++;
+    public Individual getBestIndividual(){
+        return this.bestIndividual;
     }
 
-    public void removeIndividual(Individual ind){
-        this.individuals.remove(ind);
-        this.n_ind--;
-    }
+
+
 }
