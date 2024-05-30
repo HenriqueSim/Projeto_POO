@@ -42,7 +42,7 @@ public class Main_loop{
 
         MatrixC matrixC = MatrixC.getInstance(numberPatrols, numberPlanetarySystems);
 
-        matrixC.printMatrix();
+        //matrixC.printMatrix();
 
         //Initialize PEC
         Pec pec = Pec.getInstance();
@@ -92,19 +92,20 @@ public class Main_loop{
                 //System.out.println("EPIDEMIC----------------------------------------");
                 epidemic = new Epidemic();
                 //System.out.println("Number of Inds after Epidemic:" + population.getN_ind());
+            }else{
+                IEvent nextEvent = pec.nextEvent();
+
+                currentTime = ((Event) nextEvent).getTimestamp();
+                
+                //Execute event
+                nextEvent.execute();
+                //pec.peekEvent();
             }
-            IEvent nextEvent = pec.nextEvent();
-            currentTime = ((Event) nextEvent).getTimestamp();
-            
-            //Execute event
-            nextEvent.execute();
-            //pec.peekEvent();
-            
         }
         System.out.println("Observation number:" + observationNumber);
         printOutput(currentTime);
 
-        System.out.println("Simulation Finished at: " + currentTime);
+        //System.out.println("Simulation Finished at: " + currentTime);
 
 
     }
@@ -121,7 +122,10 @@ public class Main_loop{
         System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
         population.sortIndividuals();
         int index =0, aux = 0; 
-        if (population.getBestIndividual()==population.getIndividualByIndex(0)){
+        if(population.getN_ind() == 0){
+        System.out.println("    Other candidates distributions:   ");
+        }
+        else if (population.getBestIndividual()==population.getIndividualByIndex(0)){
             index =1;
             aux = 1;     
         }
