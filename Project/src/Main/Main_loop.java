@@ -1,4 +1,8 @@
 package Main;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
 import DSS.Pec;
 import DSS.Probability_Distribution;
 import DSS.Random_Exp;
@@ -47,6 +51,12 @@ public class Main_loop{
         int mu = 0;
         int ro = 0;
         int sigma = 0;
+
+        if (args.length != 9 && args.length != 2) {
+            System.out.println("First Fail!");
+            System.out.println("Usage: java -jar project.jar -r n m τ ν νmax µ ρ δ OR java -jar project.jar -f <infile>");
+            System.exit(1);
+        }
         
         String option = args[0];
         System.out.println("Option: " + option);
@@ -60,6 +70,36 @@ public class Main_loop{
             mu = Integer.parseInt(args[6]);
             ro = Integer.parseInt(args[7]);
             sigma = Integer.parseInt(args[8]);
+            MatrixC matrixC = MatrixC.getInstance(numberPatrols, numberPlanetarySystems);
+        }else if (option.equals("-f")) {
+            if (args.length != 2) {
+                System.out.println("Usage: java -jar project.jar -f <infile>");
+                System.exit(1);
+            }
+            String file = args[1];
+            try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+                String line = br.readLine();
+                if (line == null) {
+                    throw new IOException("File is empty or only contains header line");
+                }
+
+                String[] params = line.trim().split("\\s+");
+                numberPatrols = Integer.parseInt(params[0]);
+                numberPlanetarySystems = Integer.parseInt(params[1]);
+                maxSimTime = Double.parseDouble(params[2]);
+                numberInitialIndividuals = Integer.parseInt(params[3]);
+                epidemicThreshold = Integer.parseInt(params[4]);
+                mu = Integer.parseInt(params[5]);
+                ro = Integer.parseInt(params[6]);
+                sigma = Integer.parseInt(params[7]);
+                MatrixC matrixC = MatrixC.getInstance(file);
+            } catch (IOException e) {
+                e.printStackTrace();
+                System.exit(1);
+            }
+        } else {
+            System.out.println("Invalid option. Usage: java -jar project.jar -r n m τ ν νmax µ ρ δ OR java -jar project.jar -f <infile>");
+            System.exit(1);
         }
 
         System.out.println("Number of Patrols: " + numberPatrols);
@@ -80,9 +120,8 @@ public class Main_loop{
 
         Epidemic epidemic;
 
-        MatrixC matrixC = MatrixC.getInstance(numberPatrols, numberPlanetarySystems);
-
-        //matrixC.printMatrix();
+        MatrixC matrixC = MatrixC.getInstance(); 
+        matrixC.printMatrix();
 
         //Initialize PEC
         Pec pec = Pec.getInstance();

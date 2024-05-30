@@ -28,22 +28,21 @@ public class MatrixC implements Cost{
     private int rows;
     private int columns;
     private int t_min;
-    private String file; 
 
     private MatrixC(int rows,int columns) {
         this.rows = rows;
         this.columns = columns;
         matrix = new int[rows][columns];
         //initialize the matrix with random values
-        if (file == null) {
-            initializeMatrixRandom();
-        }
-        else {
-            initializeMatrixFile();
-        }
-        //printMatrix();
+        initializeMatrixRandom();
         tMin();
     }
+
+    private MatrixC(String file) {
+        initializeMatrixFile(file);
+        tMin();
+    }
+
 
     public static MatrixC getInstance() {
         return matrixC;
@@ -51,8 +50,14 @@ public class MatrixC implements Cost{
 
     public static MatrixC getInstance(int rows, int columns) {
         if (matrixC == null) {
-            System.out.println("Creating matrix for the first time");
             matrixC = new MatrixC(rows, columns);
+        }
+        return matrixC;
+    }
+
+    public static MatrixC getInstance(String filename) {
+        if (matrixC == null) {
+            matrixC = new MatrixC(filename);
         }
         return matrixC;
     }
@@ -113,57 +118,30 @@ public class MatrixC implements Cost{
      * 
      * *****************************************************************/
 
-    public void initializeMatrixFile() {
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+     public void initializeMatrixFile(String filename) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             // Skip the first line
-            String line = br.readLine();
+            br.readLine();
 
-            if (line == null) {
-                throw new IOException("File is empty or only contains header line");
-            }
-
-            // Read the second line to determine the number of columns
-            line = br.readLine();
-            if (line == null) {
-                throw new IOException("File does not contain data");
-            }
-
-            // Split the first data line to determine the number of columns
-            String[] firstDataLine = line.trim().split("\\s+");
-            columns = firstDataLine.length;
-
-            // Create a temporary list to hold matrix rows
-            java.util.List<int[]> tempMatrix = new java.util.ArrayList<>();
-
-            // Process the first data line
-            int[] firstRow = new int[columns];
-            for (int i = 0; i < columns; i++) {
-                firstRow[i] = Integer.parseInt(firstDataLine[i]);
-            }
-            tempMatrix.add(firstRow);
-
-            // Process remaining lines
+            // Read the matrix data
+            ArrayList<int[]> tempMatrix = new ArrayList<>();
+            String line;
             while ((line = br.readLine()) != null) {
-                String[] data = line.trim().split("\\s+");
-                if (data.length != columns) {
-                    throw new IOException("Inconsistent number of columns in the matrix");
-                }
-                int[] row = new int[columns];
-                for (int i = 0; i < columns; i++) {
-                    row[i] = Integer.parseInt(data[i]);
+                String[] values = line.trim().split("\\s+");
+                System.out.println(values);
+                int[] row = new int[values.length];
+                for (int i = 0; i < values.length; i++) {
+                    row[i] = Integer.parseInt(values[i]);
                 }
                 tempMatrix.add(row);
             }
 
-            // Set the rows count
             rows = tempMatrix.size();
-
-            // Convert temporary list to 2D array
+            columns = tempMatrix.get(0).length;
             matrix = new int[rows][columns];
             for (int i = 0; i < rows; i++) {
                 matrix[i] = tempMatrix.get(i);
             }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -179,10 +157,6 @@ public class MatrixC implements Cost{
 
     public void setColumns(int columns) {
         this.columns = columns;
-    }
-
-    public void setFile(String file) {
-        this.file = file;
     }
 
     public void printMatrix(){
