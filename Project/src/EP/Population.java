@@ -1,6 +1,8 @@
 package EP;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Random;
 
 
@@ -118,7 +120,13 @@ public class Population {
         setBestIndividual(individuals.get(i));
     }
 
+    public void sortIndividuals(){
+        Collections.sort(individuals, Comparator.comparing(Individual::getComfort).reversed());
+    }
     
+    public Individual getIndividualByIndex(int index){
+        return individuals.get(index);
+    }
 
 
 }

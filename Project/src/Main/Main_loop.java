@@ -22,13 +22,13 @@ public class Main_loop{
     public static void main(String[] args) {
         
     	//Parameters (they should be arguments of the program but im defining them here for now)
-    	int numberInitialIndividuals = 5;
-    	int epidemicThreshold = 8;
-        int numberPatrols = 2;
-        int numberPlanetarySystems = 4;
-    	double maxSimTime = 40;
+    	int numberInitialIndividuals = 7;
+    	int epidemicThreshold = 40;
+        int numberPatrols = 3;
+        int numberPlanetarySystems = 5;
+    	double maxSimTime = 120;
         double currentTime = 0;
-        int mu = 3;
+        int mu = 20;
         int ro = 1;
         int sigma = 1;
         double nextOutputTime = currentTime + maxSimTime/20;
@@ -77,7 +77,7 @@ public class Main_loop{
 
         //Simulation loop
         //runsim();
-        while (currentTime < maxSimTime && pec.hasPendingEvents()){
+        while ((currentTime < maxSimTime && pec.hasPendingEvents()) && population.getBestIndividual().getComfort()!=1){
             if (currentTime >= nextOutputTime){
                 System.out.println("Observation number:" + observationNumber);
                 observationNumber++;
@@ -89,6 +89,24 @@ public class Main_loop{
                 System.out.println("    Best distribution of the patrols: " + population.getBestIndividual() + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
                 System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
                 System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
+                population.sortIndividuals();
+                int index =0, aux = 0; 
+                if (population.getBestIndividual()==population.getIndividualByIndex(0)){
+                    index =1;
+                    aux = 1;     
+                }
+                for(; index < Math.min(5+aux, population.getN_ind()); index++){
+                    if(index==aux){
+                System.out.println("    Other candidates distributions:   " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
+                + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
+                +   population.getIndividualByIndex(index).getComfort());
+                }else{  
+                System.out.println("                                      " + (((Empire)population.getIndividualByIndex(index).getSolution()).getFormatedEmpire()) +" : " 
+                + (((Empire)population.getIndividualByIndex(index).getSolution()).getPolicingTime()) +" : "
+                +   population.getIndividualByIndex(index).getComfort());
+                }  
+        
+                }
             }   
             //System.out.println("Number of Inds:" + population.getN_ind());
             if (population.getN_ind() > epidemicThreshold){

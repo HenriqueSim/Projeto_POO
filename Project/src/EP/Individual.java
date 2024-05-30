@@ -18,7 +18,7 @@ public class Individual {
     public Individual(Individual i) {
         // Assuming Solution and Event have copy constructors
         this.solution = i.getSolution().deepCopy();
-        this.comfort = i.getComfort();
+        this.comfort = this.solution.calculateComfort();
     }
 
     public void mutate(){

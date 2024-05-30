@@ -59,7 +59,7 @@ public class Mutate extends Event{
         }else{
             population.updatedIndividual(this.individual);
         }
-        System.out.println("Mutate "+this.individual);
+        //System.out.println("Mutate "+this.individual);
     }
     
 }

@@ -65,7 +65,7 @@ public class Reproduce extends Event {
             newIndividual.setMutate(mutate); // ------------------------------
         }
 
-        System.out.println("Reproduce "+ this.individual);
+        //System.out.println("Reproduce "+ this.individual);
 
     }
 

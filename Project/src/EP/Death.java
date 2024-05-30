@@ -12,7 +12,7 @@ public class Death extends Event{
     public void execute(){
         Population population = Population.getInstance();
         population.removeIndividual(this.individual);
-        System.out.println("Death "+ this.individual);
+        //System.out.println("Death "+ this.individual);
     }
     
 }
