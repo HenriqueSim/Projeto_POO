@@ -24,17 +24,57 @@ public class Main_loop{
     public static void main(String[] args) {
         
     	//Parameters (they should be arguments of the program but im defining them here for now)
-    	int numberInitialIndividuals = 7;
+    	/* int numberInitialIndividuals = 7;
     	int epidemicThreshold = 40;
         int numberPatrols = 3;
         int numberPlanetarySystems = 5;
     	double maxSimTime = 120;
-        double currentTime = 0;
         int mu = 20;
         int ro = 1;
         int sigma = 1;
-        double nextOutputTime = currentTime + maxSimTime/20;
+        */
+        
+        /* if (args.length != 8) {
+            System.out.println("Usage: java -jar project.jar -r n m τ ν νmax µ ρ δ");
+            System.exit(1);
+        } */
 
+        int numberPatrols = 0;
+        int numberPlanetarySystems = 0;
+        double maxSimTime = 0;
+        int numberInitialIndividuals = 0;
+        int epidemicThreshold = 0;
+        int mu = 0;
+        int ro = 0;
+        int sigma = 0;
+        
+        String option = args[0];
+        System.out.println("Option: " + option);
+        if(option.equals("-r")){
+            System.out.println("Running with random values");
+            numberPatrols = Integer.parseInt(args[1]);
+            numberPlanetarySystems = Integer.parseInt(args[2]);
+            maxSimTime = Double.parseDouble(args[3]);
+            numberInitialIndividuals = Integer.parseInt(args[4]);
+            epidemicThreshold = Integer.parseInt(args[5]);
+            mu = Integer.parseInt(args[6]);
+            ro = Integer.parseInt(args[7]);
+            sigma = Integer.parseInt(args[8]);
+        }
+
+        System.out.println("Number of Patrols: " + numberPatrols);
+        System.out.println("Number of Planetary Systems: " + numberPlanetarySystems);
+        System.out.println("Max Simulation Time: " + maxSimTime);
+        System.out.println("Number of Initial Individuals: " + numberInitialIndividuals);
+        System.out.println("Epidemic Threshold: " + epidemicThreshold);
+        System.out.println("Mu: " + mu);
+        System.out.println("Ro: " + ro);
+        System.out.println("Sigma: " + sigma);
+
+        double currentTime = 0;
+
+        double nextOutputTime = currentTime + maxSimTime/20;
+        
         int observationNumber = 1;
 
 
