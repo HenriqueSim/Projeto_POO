@@ -41,6 +41,7 @@ public class MatrixC implements Cost{
         else {
             initializeMatrixFile();
         }
+        //printMatrix();
         tMin();
     }
 
@@ -100,7 +101,7 @@ public class MatrixC implements Cost{
     public void initializeMatrixRandom() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                matrix[i][j] = (int) (Math.random() * 10);
+                matrix[i][j] = (int) (Math.random() * 9 + 1);
             }
         }
     }
@@ -184,6 +185,27 @@ public class MatrixC implements Cost{
         this.file = file;
     }
 
+    public void printMatrix(){
+        System.out.print("   ");
+        for (int j=0; j< columns; j++){
+            System.out.print(j + " ");
+        }
+        System.out.println("");
+        System.out.print("   ");
+        for (int j=0; j< columns; j++){
+            System.out.print("- ");
+        }
+        System.out.println("");
+        for (int i=0; i < rows; i++){
+            System.out.print(i + "| "); 
+            for (int j=0; j < columns; j++){
+
+                System.out.print(matrix[i][j]);
+                System.out.print(" ");
+            }
+            System.out.println("");
+        }
+    }
 
     /*******Implementation of the getMatrix method from the Cost interface********\
      *  Arguments: none

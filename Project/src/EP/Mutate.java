@@ -34,9 +34,14 @@ public class Mutate extends Event{
     }
 
     public void execute(){
+        int flag = 0;
 
         Population population = Population.getInstance();
-        
+        if(this.individual == population.getBestIndividual()){
+            population.SetRandomBestIndividual();
+            flag = 1;
+        }
+
         this.individual.mutate();
 
         //calculate new mutation
@@ -49,7 +54,11 @@ public class Mutate extends Event{
             individual.setMutate(mutate);
         }
         //Notify population an individual has been changed
-        population.updatedIndividual(this.individual);
+        if (flag == 1){
+            population.recalculateBestIndividual();
+        }else{
+            population.updatedIndividual(this.individual);
+        }
         System.out.println("Mutate "+this.individual);
     }
     

@@ -48,8 +48,8 @@ public class Empire implements Solution{
         this.matrix = e.matrix;
         this.nPlanetarySystems = e.getNPlanetarySystems();
         this.nPatrols = e.getNPatrols();
-        this.distributions = e.getDistributions();
-        this.comfort = e.comfort;
+        this.distributions = copyDistributions(e.getDistributions());
+        this.comfort = e.getComfort();
         reproduceEmpire();
         this.comfort = calculateComfort();
     }
@@ -57,6 +57,16 @@ public class Empire implements Solution{
     public Solution deepCopy() {
         // Create and return a deep copy of the current Empire instance
         return new Empire(this); // Assuming a copy constructor exists in Empire
+    }
+
+    public ArrayList<Distribution> copyDistributions(ArrayList<Distribution> e_distributions){
+        ArrayList<Distribution> distributionsCopy = new ArrayList<>(e_distributions.size());
+        int i = 0;
+        for (Distribution dist:e_distributions){
+            distributionsCopy.add(new Distribution(i, dist.getPlanetarySystems()));
+            i++;
+        }
+        return distributionsCopy;
     }
 
     public void reproduceEmpire(){

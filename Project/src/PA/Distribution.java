@@ -28,7 +28,7 @@ public class Distribution {
 
     public Distribution(int id, ArrayList<Integer> planetarySystems){
         this.patrolID = id;
-        this.planetarySystems = planetarySystems;
+        this.planetarySystems = new ArrayList<>(planetarySystems);
         this.cost = Icost.calculateCost(id, planetarySystems);
     }
     

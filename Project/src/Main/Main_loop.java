@@ -24,8 +24,8 @@ public class Main_loop{
     	//Parameters (they should be arguments of the program but im defining them here for now)
     	int numberInitialIndividuals = 5;
     	int epidemicThreshold = 8;
-        int numberPatrols = 3;
-        int numberPlanetarySystems = 5 ;
+        int numberPatrols = 2;
+        int numberPlanetarySystems = 4;
     	double maxSimTime = 40;
         double currentTime = 0;
         int mu = 3;
@@ -39,6 +39,8 @@ public class Main_loop{
         Epidemic epidemic;
 
         MatrixC matrixC = MatrixC.getInstance(numberPatrols, numberPlanetarySystems);
+
+        matrixC.printMatrix();
 
         //Initialize PEC
         Pec pec = Pec.getInstance();
@@ -84,7 +86,7 @@ public class Main_loop{
                 System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
                 System.out.println("    Population size:                  " + population.getN_ind());
                 System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
-                System.out.println("    Best distribution of the patrols: " + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
+                System.out.println("    Best distribution of the patrols: " + population.getBestIndividual() + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
                 System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
                 System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
             }   

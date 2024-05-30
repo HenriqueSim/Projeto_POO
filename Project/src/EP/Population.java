@@ -1,6 +1,7 @@
 package EP;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 
 /*********************************************
@@ -44,10 +45,10 @@ public class Population {
         this.n_ind++;
         //Store the best fitted individual
         if(this.bestIndividual == null){
-            this.bestIndividual=ind;
+            setBestIndividual(ind);
         }
-        else if(this.bestIndividual.getComfort()<ind.getComfort()){
-            this.bestIndividual = ind;
+        else if(this.bestIndividual.getComfort() < ind.getComfort()){
+            setBestIndividual(ind); 
         }
     }
 
@@ -57,10 +58,17 @@ public class Population {
     }
 
     public void updatedIndividual(Individual ind){
-        if(this.bestIndividual.getComfort()<ind.getComfort()){
-            this.bestIndividual = ind;
+        if(this.bestIndividual.getComfort() < ind.getComfort()){
+            setBestIndividual(ind);
+        }      
+    }
+
+    public void recalculateBestIndividual(){
+        for(Individual ind:this.individuals){
+            if(this.bestIndividual.getComfort() < ind.getComfort()){
+                setBestIndividual(ind);
+            }  
         }
-        
     }
 
     public void setConstants(int nMaxIndividuals, int m, int n, int mu, int ro, int sigma){
@@ -97,6 +105,20 @@ public class Population {
         return this.bestIndividual;
     }
 
+    public void setBestIndividual(Individual ind){
+        this.bestIndividual = ind;
+    }
+
+    public void SetRandomBestIndividual(){
+        Random r = new Random();
+        int i = r.nextInt(n_ind);
+        while(individuals.get(i)==bestIndividual){
+            i = r.nextInt(n_ind);
+        }
+        setBestIndividual(individuals.get(i));
+    }
+
+    
 
 
 }
