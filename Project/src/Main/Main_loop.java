@@ -84,8 +84,10 @@ public class Main_loop{
                 System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
                 System.out.println("    Population size:                  " + population.getN_ind());
                 System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
-                System.out.println("    Best distributions of the patrols:" + population.getBestIndividual());
-            }
+                System.out.println("    Best distribution of the patrols: " + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
+                System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
+                System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
+            }   
             //System.out.println("Number of Inds:" + population.getN_ind());
             if (population.getN_ind() > epidemicThreshold){
                 //System.out.println("EPIDEMIC----------------------------------------");

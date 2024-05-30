@@ -26,6 +26,7 @@ public class Empire implements Solution{
     private MatrixC matrix;   //Pointer to the matrix?
     private int nPatrols;
     private int nPlanetarySystems;
+    private double tz;
 
     public Empire(ArrayList<Distribution> distributions, int nPatrols){
         this.matrix = MatrixC.getInstance();
@@ -152,6 +153,7 @@ public class Empire implements Solution{
         }
 
         //Calculate the comfort of the empire
+        this.tz = tz;
         return t_min/tz;
     }
 
@@ -210,6 +212,37 @@ public class Empire implements Solution{
 
     public ArrayList<Distribution> getDistributions(){
         return this.distributions;
+    }
+
+    public String getFormatedEmpire(){
+        int i=0;
+        StringBuilder formatedEmpireDist = new StringBuilder();
+        formatedEmpireDist.append("{");
+
+        for (Distribution dist:distributions) {
+            ArrayList<Integer> sublist = dist.getPlanetarySystems();
+            formatedEmpireDist.append("{");
+
+            for (int j = 0; j < sublist.size(); j++) {
+                formatedEmpireDist.append(sublist.get(j));
+                if (j < sublist.size() - 1) {
+                    formatedEmpireDist.append(",");
+                }
+            }
+
+            formatedEmpireDist.append("}");
+            if (i < distributions.size() - 1) {
+                formatedEmpireDist.append(",");
+            }
+            i++;
+        }
+
+        formatedEmpireDist.append("}");
+        return formatedEmpireDist.toString();
+    }
+
+    public double getPolicingTime(){
+        return tz;
     }
 
     public int getNPlanetarySystems(){
