@@ -8,6 +8,7 @@ import java.util.PriorityQueue;
 
 public class Pec {
     private double maxSimTime;
+    private int executedEvents;
 
     private static Pec instance;
     
@@ -42,6 +43,7 @@ public class Pec {
     
     //Next event
     public IEvent nextEvent() {
+        this.executedEvents++;
     	return pendingEvents.poll();
     }
     
@@ -57,6 +59,10 @@ public class Pec {
     //Check if there are pending events
     public boolean hasPendingEvents() {
     	return !pendingEvents.isEmpty();
+    }
+
+    public int getNumberExecutedEvents(){
+        return this.executedEvents;
     }
     
 }

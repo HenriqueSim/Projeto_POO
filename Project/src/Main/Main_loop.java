@@ -26,11 +26,16 @@ public class Main_loop{
     	int epidemicThreshold = 8;
         int numberPatrols = 3;
         int numberPlanetarySystems = 5 ;
-    	double maxSimTime = 500;
+    	double maxSimTime = 40;
         double currentTime = 0;
         int mu = 2;
         int ro = 1;
         int sigma = 1;
+        double nextOutputTime = currentTime + maxSimTime/20;
+
+        int observationNumber = 1;
+        int numberEpidemics = 0;
+
 
         Epidemic epidemic;
 
@@ -72,18 +77,28 @@ public class Main_loop{
         //Simulation loop
         //runsim();
         while (currentTime < maxSimTime && pec.hasPendingEvents()){
-            System.out.println("Number of Inds:" + population.getN_ind());
+            if (currentTime >= nextOutputTime){
+                System.out.println("Observation number:" + observationNumber);
+                observationNumber++;
+                nextOutputTime += (maxSimTime/20);
+                System.out.println("    Present instant:           " + currentTime);
+                System.out.println("    Number of realized Events: " + pec.getNumberExecutedEvents());
+                System.out.println("    Population size:           " + population.getN_ind());
+                System.out.println("    Number of epidemics:       " + numberEpidemics);
+            }
+            //System.out.println("Number of Inds:" + population.getN_ind());
             if (population.getN_ind() > epidemicThreshold){
-                System.out.println("EPIDEMIC----------------------------------------");
+                //System.out.println("EPIDEMIC----------------------------------------");
                 epidemic = new Epidemic();
-                System.out.println("Number of Inds after Epidemic:" + population.getN_ind());
+                //System.out.println("Number of Inds after Epidemic:" + population.getN_ind());
+                numberEpidemics++;
             }
             IEvent nextEvent = pec.nextEvent();
             currentTime = ((Event) nextEvent).getTimestamp();
             
             //Execute event
             nextEvent.execute();
-            pec.peekEvent();
+            //pec.peekEvent();
             
         }
 
