@@ -3,7 +3,7 @@ package DSS;
 import java.util.Random;
 
 /**
- * The Random_Exp class implements the Probability_Distribution interface to generate
+ * The Random_Exp class implements the Probability_Distribution interface {@link DSS.Probability_Distribution} to generate
  * random numbers according to an exponential distribution.
  */
 public class Random_Exp implements Probability_Distribution {

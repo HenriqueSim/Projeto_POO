@@ -3,11 +3,11 @@ package DSS;
 import java.util.PriorityQueue;
 
 /**
- * The Pec (Pending Event Container) class implements a singleton design pattern to manage a priority queue of Event Interfaces (IEvent)
+ * The Pec (Pending Event Container) class implements a singleton design pattern to manage a priority queue of {@link DSS.IEvent IEvent} interfaces
  * for discrete time event simulations. It maintains the maximum simulation time, the number
  * of executed events, and a priority queue of pending events.
  * 
- * Since PEC is implemented using a priority queue of IEvent, classes that implement IEvent must have a compareTo method for correct sorting 
+ * Since PEC is implemented using a priority queue of IEvent, classes that implement IEvent must have a compareTo method for correct sorting
  */
 public class Pec {
     private double maxSimTime;
