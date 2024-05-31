@@ -33,7 +33,6 @@ public class Distribution {
     }
     
     public Distribution(int id, int nPlanetarySystems, int totalPlanetarySystems){
-
         this.patrolID = id;
         this.planetarySystems = new ArrayList<>();
         Set<Integer> uniqueNumbers = new HashSet<>();

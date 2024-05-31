@@ -1,5 +1,7 @@
 package EP;
 
+import DSS.Event;
+
 public class Individual { 
     
     private Solution solution;    
@@ -16,7 +18,7 @@ public class Individual {
 
     // Copy constructor
     public Individual(Individual i, int mode) {
-        // Assuming Solution and Event have copy constructors
+        // Assuming Solution have copy constructors
         if (mode == 0){
             this.solution = i.getSolution().reproSolution();
         }else{
@@ -62,7 +64,6 @@ public class Individual {
         return this.comfort;
     }
 
-
     public double calculateDeath(int mu){
         double m;
         m = (1 - Math.log(1 - this.comfort))*mu;
@@ -80,5 +81,4 @@ public class Individual {
         m = (1 - Math.log(this.comfort))*sigma;
         return m;
     }
-
 }

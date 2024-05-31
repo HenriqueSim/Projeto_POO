@@ -3,9 +3,6 @@ package EP;
 import DSS.*;
 
 
-
-
-
 public class Mutate extends Event{
 
     private Individual individual;
@@ -21,7 +18,6 @@ public class Mutate extends Event{
     public Mutate(double timestamp, Individual individual) {
         super(timestamp);
         setIndividual(individual);
-        //System.out.println("Reproduce" + " " + individual + " " + timestamp);
     }
 
         
@@ -48,8 +44,6 @@ public class Mutate extends Event{
         }
         //Notify population an individual has been changed
         population.updatedIndividual(this.individual);
-
-        //System.out.println("Mutate "+this.individual);
     }
     
 }

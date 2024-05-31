@@ -28,16 +28,13 @@ public class Reproduce extends Event {
     }
 
     public void execute() {
- 
         Population population = Population.getInstance();
-
         Individual newIndividual = new Individual(this.individual,0);
+        Pec pec = Pec.getInstance();
 
         population.addIndividual(newIndividual);
 
-        Pec pec = Pec.getInstance();
-
-        // calculate new reproduce - parent (verify if it is post to death)
+        // calculate new reproduce for the "parent" (verify if it is after death)
         Random_Exp randomR0 = new Random_Exp(getIndividual().calculateReproduce(population.ro));
         Reproduce reproduce0 = new Reproduce(getTimestamp() + randomR0.getRandom(), getIndividual());
         if (reproduce0.getTimestamp() <= this.deathTimeStamp) {
@@ -49,25 +46,20 @@ public class Reproduce extends Event {
         Random_Exp randomD = new Random_Exp(newIndividual.calculateDeath(population.mu));
         Death death = new Death(getTimestamp() + randomD.getRandom(), newIndividual);
         pec.addEvent(death);
-        newIndividual.setDeath(death); // ------------------------------
+        newIndividual.setDeath(death);
 
         Random_Exp randomR = new Random_Exp(newIndividual.calculateReproduce(population.ro));
         Reproduce reproduce = new Reproduce(getTimestamp() + randomR.getRandom(), newIndividual, death.getTimestamp());
         if (reproduce.compareTo(death) <= 0) {
             pec.addEvent(reproduce);
-            newIndividual.setReproduce(reproduce); // ------------------------------
+            newIndividual.setReproduce(reproduce);
         }
 
         Random_Exp randomM = new Random_Exp(newIndividual.calculateMutate(population.sigma));
         Mutate mutate = new Mutate(getTimestamp() + randomM.getRandom(), newIndividual, death.getTimestamp());
         if (mutate.compareTo(death) <= 0) {
             pec.addEvent(mutate);
-            newIndividual.setMutate(mutate); // ------------------------------
+            newIndividual.setMutate(mutate);
         }
-
-        //System.out.println("Reproduce "+ this.individual);
-
     }
-
-    // verify if it is post to death
 }

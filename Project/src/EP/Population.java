@@ -28,15 +28,11 @@ public class Population {
     public int sigma;
     private int n_ind;
     private Individual bestIndividual; // store best fitted Individual
-
-
     private static Population instance;
 
-    // Step 2: Make the constructor private to prevent instantiation from other classes
     private Population() {
     }
 
-    // Step 3: Provide a public static method to get the instance
     public static Population getInstance() {
         if (instance == null) {
             instance = new Population();

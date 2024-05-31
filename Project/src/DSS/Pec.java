@@ -1,7 +1,5 @@
 package DSS;
 
-import EP.Event;
-import EP.IEvent;
 import java.util.PriorityQueue;
 
 //Implements Pending Event Container using Singleton pattern
@@ -28,7 +26,6 @@ public class Pec {
     	return instance;
     }
 
-    //
     public void setMaxSimTime(double maxSimTime){
         this.maxSimTime=maxSimTime;
     }

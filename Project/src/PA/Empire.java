@@ -24,16 +24,16 @@ public class Empire implements Solution{
 
     private double comfort;
     private ArrayList<Distribution> distributions;
-    private MatrixC matrix;   //Pointer to the matrix?
+    private MatrixC matrix;
     private int nPatrols;
     private int nPlanetarySystems;
     private double tz;
 
-    public Empire(ArrayList<Distribution> distributions, int nPatrols){
-        this.matrix = MatrixC.getInstance();
-        this.distributions = distributions;
-        this.comfort = calculateComfort();
-    }
+    // public Empire(ArrayList<Distribution> distributions, int nPatrols){
+    //     this.matrix = MatrixC.getInstance();
+    //     this.distributions = distributions;
+    //     this.comfort = calculateComfort();
+    // }
 
     public Empire(int nPatrols, int nPlanetarySystems){
         this.matrix = MatrixC.getInstance();
@@ -58,8 +58,7 @@ public class Empire implements Solution{
     }
 
     public Solution reproSolution() {
-        // Create and return a deep copy of the current Empire instance
-        return new Empire(this,0); // Assuming a copy constructor exists in Empire
+        return new Empire(this,0);
     }
 
     public Solution copySolution() {
@@ -79,14 +78,10 @@ public class Empire implements Solution{
     public void reproduceEmpire(){
         int m = this.nPlanetarySystems;
         int n = this.nPatrols;
-        // List<Distribuitin> newDistribuitins = new
-        // ArrayList<>(getIndividual().getDistribuitins());
         int numToRemove = (int) Math.floor((1 - this.comfort) * m);
         Random random = new Random();
-
         List<Integer> removedSystems = new ArrayList<>();
         List<Integer> removedFromPatrols = new ArrayList<>();
-        
         Set<Integer> usedNumbers = new HashSet<>();
 
         for (int i = 0; i < numToRemove; i++) {
@@ -130,7 +125,6 @@ public class Empire implements Solution{
     }
 
     public Solution mutate(){
-
         int m = this.nPlanetarySystems;
         int n = this.nPatrols;
         //generate r = random 1--m
@@ -146,7 +140,7 @@ public class Empire implements Solution{
             while (iterator.hasNext()) {
                 int i = iterator.next();
                 if (i == p) {
-                    iterator.remove();  // Correct way to remove while iterating
+                    iterator.remove();
                     break outerloop;
                 }
             }
@@ -179,8 +173,9 @@ public class Empire implements Solution{
             }
         }
 
-        //Calculate the comfort of the empire
+        //Calculate policing time of the empire
         this.tz = tz;
+        //Return the comfort of the empire
         return t_min/tz;
     }
 
@@ -188,10 +183,10 @@ public class Empire implements Solution{
         int nElements;      //Number of planetary systems for the specific distribution
         int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
         ArrayList<Integer> usedSystems = new ArrayList<>();
-        
         int systemId;
         int j=0;
         Random rand = new Random();
+
         for (int i = 0; i < this.nPatrols; i++){
             ArrayList<Integer> Systems = new ArrayList<>() ;
             if (i == this.nPatrols - 1){
@@ -208,30 +203,8 @@ public class Empire implements Solution{
             }
             j=0;
             this.distributions.add(new Distribution(i,Systems));
-            //Systems.clear();
-            
         }
-        /*        for (Distribution d : this.distributions) {
-            System.out.println("patrol " + d.patrolID + d.planetarySystems);
-        } */
-
     }
-    //
-    /* 
-    private void initializeDistributionsRandom(){
-        int nElements;      //Number of planetary systems for the specific distribution
-        int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
-        Random rand = new Random();
-        for (int i = 0; i < this.nPatrols; i++){
-            if (i == this.nPatrols - 1){
-                nElements = this.nPlanetarySystems - sumPlanetarySystems;
-            }
-            else{
-                sumPlanetarySystems += nElements = rand.nextInt(this.nPlanetarySystems - sumPlanetarySystems);
-            }
-            this.distributions.add(new Distribution(i, nElements, nPlanetarySystems));
-        }
-    }*/
 
     public double getComfort(){
         return this.comfort;
@@ -288,7 +261,6 @@ public class Empire implements Solution{
         return this.getFormatedEmpire().hashCode();
     }
 
-
     public double getPolicingTime(){
         return tz;
     }
@@ -300,5 +272,4 @@ public class Empire implements Solution{
     public int getNPatrols(){
         return this.nPatrols;
     }
-    
 }

@@ -12,7 +12,7 @@ import java.util.ArrayList;
  * 
  * Methods:
  * - getCost: returns the sum of the values of the matrix in the line and columns specified
- * - tMin: returns the sum of the minimum values of each collumn of the matrix
+ * - tMin: returns the sum of the minimum values of each column of the matrix
  * 
  * Attributes:
  * - matrix: the matrix of costs
@@ -23,7 +23,6 @@ import java.util.ArrayList;
 public class MatrixC implements Cost{
 
     private static MatrixC matrixC;
-
     private int[][] matrix;
     private int rows;
     private int columns;
@@ -42,7 +41,6 @@ public class MatrixC implements Cost{
         initializeMatrixFile(file);
         tMin();
     }
-
 
     public static MatrixC getInstance() {
         return matrixC;
@@ -64,7 +62,7 @@ public class MatrixC implements Cost{
 
     /*******Implementation of the tMin method from the Cost interface********\
     / Arguments: none
-    / Return: the sum of the minimum values of each collumn of the matrix
+    / Return: the sum of the minimum values of each column of the matrix
     / Side effects: none
     / Complexity: O(n*m) where n is the number of rows and m is the number of columns
     /************************************************************************/
@@ -84,15 +82,15 @@ public class MatrixC implements Cost{
     }
 
     /*******Implementation of the getCost method from the Cost interface********\
-    / Arguments: a line and an array of columnspassed as parameters
+    / Arguments: a row and an array of columns are passed as parameters
     / Return: the sum of the values of the matrix in the line and columns specified
     / Side effects: none
     / Complexity: O(m) where m is the number of columns
     /***************************************************************************/
-    public int calculateCost(int line, ArrayList<Integer> columns) {
+    public int calculateCost(int row, ArrayList<Integer> columns) {
         int cost = 0;
         for (int j = 0; j < columns.size(); j++) {
-            cost += matrix[line][columns.get(j)];
+            cost += matrix[row][columns.get(j)];
         }
         return cost;
     }
@@ -186,10 +184,8 @@ public class MatrixC implements Cost{
      *  Return: the matrix of costs
      *  Side effects: none
      *****************************************************************************/
-
+    
     public int[][] getMatrix() {
         return matrix;
     }
-
-    
 }

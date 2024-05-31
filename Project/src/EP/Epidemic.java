@@ -23,13 +23,6 @@ public class Epidemic {
         ArrayList<Individual> survivors = population.getBestFive();
         ArrayList<Individual> dead = new ArrayList<>();
 
-        /* // Automatically survive top 5
-        for (int i = 0; i < Math.min(5, individuals.size()); i++) {
-            survivors.add(individuals.get(i));
-        }
-
-         */
-
         Random random = new Random();
         // For the rest, determine survival by probability
         for (int i = 0; i < individuals.size(); i++) {
@@ -57,11 +50,8 @@ public class Epidemic {
             pec.removeEvent(individual.getMutate());
         } 
 
-
         // Update population with survivors
-        population.setIndividuals(survivors);
-
-        
+        population.setIndividuals(survivors);  
     }
 
     public static int getNumberEpidemics(){
