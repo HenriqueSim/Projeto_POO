@@ -1,9 +1,8 @@
 package EP;
 
 import DSS.Pec;
+
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Random;
 
 public class Epidemic {
@@ -15,27 +14,31 @@ public class Epidemic {
     }
 
     public void executeEpidemic() {
+
         Population population = Population.getInstance();
 
         ArrayList<Individual> individuals = population.getIndividuals();
         
-        // Sort individuals by comfort level in descending order
-        Collections.sort(individuals, Comparator.comparing(Individual::getComfort).reversed());
-
         // List to hold survivors
-        ArrayList<Individual> survivors = new ArrayList<>();
+        ArrayList<Individual> survivors = population.getBestFive();
         ArrayList<Individual> dead = new ArrayList<>();
 
-        // Automatically survive top 5
+        /* // Automatically survive top 5
         for (int i = 0; i < Math.min(5, individuals.size()); i++) {
             survivors.add(individuals.get(i));
         }
 
-        Random random = new Random();
+         */
 
+        Random random = new Random();
         // For the rest, determine survival by probability
-        for (int i = 5; i < individuals.size(); i++) {
+        for (int i = 0; i < individuals.size(); i++) {
             Individual individual = individuals.get(i);
+            
+            if(survivors.contains(individual)){
+                continue;
+            }
+
             double probabilityOfSurvival = 2.0 / 3.0 * individual.getComfort();
 
             if (random.nextDouble() < probabilityOfSurvival) {

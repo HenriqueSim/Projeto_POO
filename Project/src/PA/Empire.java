@@ -2,6 +2,7 @@ package PA;
 
 import EP.Solution;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -241,6 +242,7 @@ public class Empire implements Solution{
 
         for (Distribution dist:distributions) {
             ArrayList<Integer> sublist = dist.getPlanetarySystems();
+            Collections.sort(sublist);
             formatedEmpireDist.append("{");
 
             for (int j = 0; j < sublist.size(); j++) {
@@ -260,6 +262,26 @@ public class Empire implements Solution{
         formatedEmpireDist.append("}");
         return formatedEmpireDist.toString();
     }
+
+    // Override equals to compare the formatted empire strings
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        String that = (String) obj;
+        if(this.getFormatedEmpire().equals(that)){
+            System.out.println("equals");
+        }
+        return this.getFormatedEmpire().equals(that);
+    }
+
+    // Override hashCode to use the formatted empire string
+    @Override
+    public int hashCode() {
+        return this.getFormatedEmpire().hashCode();
+    }
+
 
     public double getPolicingTime(){
         return tz;

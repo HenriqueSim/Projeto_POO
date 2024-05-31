@@ -2,6 +2,7 @@ package Main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import DSS.Pec;
 import DSS.Probability_Distribution;
@@ -57,7 +58,7 @@ public class Main_loop{
             System.out.println("Usage: java -jar project.jar -r n m τ ν νmax µ ρ δ OR java -jar project.jar -f <infile>");
             System.exit(1);
         }
-        
+
         String option = args[0];
         System.out.println("Option: " + option);
         if(option.equals("-r")){
@@ -154,13 +155,15 @@ public class Main_loop{
                 ind.setMutate(mutate); // ------------------------------
             }
 
-            }
+        }
+        
+        //printOutput(currentTime);
 
         //Simulation loop
         //runsim();
         while ((currentTime < maxSimTime && pec.hasPendingEvents()) && population.getBestIndividual().getComfort()!=1){
             if (currentTime >= nextOutputTime){
-                System.out.println("Observation number:" + observationNumber);
+                System.out.println("Observation " + observationNumber + ":"); //("Observation " + observationNumber + ":")
                 observationNumber++;
                 nextOutputTime += (maxSimTime/20);
                 printOutput(currentTime);
@@ -170,6 +173,7 @@ public class Main_loop{
             if (population.getN_ind() > epidemicThreshold){
                 //System.out.println("EPIDEMIC----------------------------------------");
                 epidemic = new Epidemic();
+                //printOutput(currentTime);
                 //System.out.println("Number of Inds after Epidemic:" + population.getN_ind());
             }else{
                 IEvent nextEvent = pec.nextEvent();
@@ -178,10 +182,11 @@ public class Main_loop{
                 
                 //Execute event
                 nextEvent.execute();
+                //System.out.println(nextEvent + " " + nextEvent.getIndividual());
                 //pec.peekEvent();
             }
         }
-        System.out.println("Observation number:" + observationNumber);
+        System.out.println("Observation " + observationNumber + ":");
         printOutput(currentTime);
 
         //System.out.println("Simulation Finished at: " + currentTime);
@@ -192,15 +197,57 @@ public class Main_loop{
     public static void printOutput(double currentTime){
         Population population = Population.getInstance();
         Pec pec = Pec.getInstance();
+
+        
         System.out.println("    Present instant:                  " + currentTime);
-        System.out.println("    Number of realized Events:        " + pec.getNumberExecutedEvents());
+        System.out.println("    Number of realized events:        " + pec.getNumberExecutedEvents());
         System.out.println("    Population size:                  " + population.getN_ind());
         System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
-        System.out.println("    Best distribution of the patrols: " + population.getBestIndividual() + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
-        System.out.println("    Empire Policing Time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
+        System.out.println("    Best distribution of the patrols: " + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
+        System.out.println("    Empire policing time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
         System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
-        population.sortIndividuals();
-        int index =0, aux = 0; 
+        
+        //population.sortIndividuals();
+        
+        ArrayList<Individual> bestFive = population.getBestFive();
+
+        /* // Automatically survive top 5 unique individuals
+        int count = 0;
+        for (int i = 0; i < population.getN_ind() && count < 5; i++) {
+            Individual individual = population.getIndividualByIndex(i);
+            
+            if (!uniqueIndividuals.contains(individual.getSolution().getFormatedEmpire()) && 
+            !individual.getSolution().getFormatedEmpire().equals(population.getBestIndividual().getSolution().getFormatedEmpire())) {
+                
+                uniqueIndividuals.add(individual.getSolution().getFormatedEmpire());
+                bestFive.add(individual);
+                count++;
+            }
+        } */
+
+        int index = 0, aux = 0; 
+        if(bestFive.size() == 0){
+            System.out.println("    Other candidates distributions:   ");
+
+        }
+        else if (population.getBestIndividual() == bestFive.get(0) && bestFive.size() > 0){
+            index = 1;
+            aux = 1;     
+        }
+
+        for(; index < Math.min(bestFive.size(), population.getN_ind()); index++){
+            if(index==aux){
+            System.out.println("    Other candidates distributions:   " + (bestFive.get(index).getSolution().getFormatedEmpire()) +" : " 
+            + (((Empire)bestFive.get(index).getSolution()).getPolicingTime()) +" : "
+            +   bestFive.get(index).getComfort());
+            }else{  
+            System.out.println("                                      " + bestFive.get(index).getSolution().getFormatedEmpire() +" : " 
+            + (((Empire)bestFive.get(index).getSolution()).getPolicingTime()) +" : "
+            +   bestFive.get(index).getComfort());
+            }  
+        }
+
+        /* int index =0, aux = 0; 
         if(population.getN_ind() == 0){
         System.out.println("    Other candidates distributions:   ");
         }
@@ -219,7 +266,7 @@ public class Main_loop{
         +   population.getIndividualByIndex(index).getComfort());
         }  
 
-        }
+        } */
         
     }
 

@@ -3,7 +3,9 @@ package EP;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 
 /*********************************************
@@ -126,6 +128,26 @@ public class Population {
     
     public Individual getIndividualByIndex(int index){
         return individuals.get(index);
+    }
+
+    public ArrayList<Individual> getBestFive(){
+        
+        sortIndividuals();
+        // Set to track unique distributions
+        Set<String> uniqueIndividuals = new HashSet<>();
+        ArrayList<Individual> bestFive = new ArrayList<>();
+        // Automatically survive top 5 unique individuals
+        int count = 0;
+        for (int i = 0; i < individuals.size() && count < 5; i++) {
+            Individual individual = individuals.get(i);
+
+            if (!uniqueIndividuals.contains(individual.getSolution().getFormatedEmpire())) {
+                uniqueIndividuals.add(individual.getSolution().getFormatedEmpire());
+                bestFive.add(individual);
+                count++;
+            }
+        }
+        return bestFive;
     }
 
 
