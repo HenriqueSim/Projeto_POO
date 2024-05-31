@@ -1,0 +1,285 @@
+Option: -f
+[Ljava.lang.String;@53d8d10a
+[Ljava.lang.String;@e9e54c2
+[Ljava.lang.String;@65ab7765
+[Ljava.lang.String;@1b28cdfa
+[Ljava.lang.String;@eed1f14
+[Ljava.lang.String;@7229724f
+[Ljava.lang.String;@4c873330
+Number of Patrols: 7
+Number of Planetary Systems: 7
+Max Simulation Time: 1500.0
+Number of Initial Individuals: 50
+Epidemic Threshold: 55
+Mu: 100
+Ro: 1
+Sigma: 20
+   0 1 2 3 4 5 6 
+   - - - - - - - 
+0| 1 7 6 4 3 6 1 
+1| 2 1 8 7 1 5 6 
+2| 6 6 1 1 1 6 8 
+3| 1 2 9 1 2 9 2 
+4| 1 8 2 9 1 8 7 
+5| 9 7 3 8 9 1 3 
+6| 4 3 8 6 3 7 1 
+Observation 1:
+    Present instant:                  75.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 2:
+    Present instant:                  150.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 3:
+    Present instant:                  225.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 4:
+    Present instant:                  300.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 5:
+    Present instant:                  375.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 6:
+    Present instant:                  450.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 7:
+    Present instant:                  525.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 8:
+    Present instant:                  600.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 9:
+    Present instant:                  675.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 10:
+    Present instant:                  750.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 11:
+    Present instant:                  825.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 12:
+    Present instant:                  900.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 13:
+    Present instant:                  975.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 14:
+    Present instant:                  1050.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 15:
+    Present instant:                  1125.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 16:
+    Present instant:                  1200.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 17:
+    Present instant:                  1275.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 18:
+    Present instant:                  1350.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 19:
+    Present instant:                  1425.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111
+Observation 20:
+    Present instant:                  1500.0
+    Number of realized events:        218
+    Population size:                  25
+    Number of epidemics:              4
+    Best distribution of the patrols: {{0},{1},{2},{3},{4},{5},{6}}
+    Empire policing time:             1.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{0},{1},{2},{3},{4},{5},{6}} : 1.0 : 1.0
+                                      {{4},{5},{3},{1},{2},{},{0,6}} : 5.0 : 0.2
+                                      {{5,6},{},{},{3,4},{},{2},{0,1}} : 7.0 : 0.14285714285714285
+                                      {{0},{5},{2,3,4},{},{6},{1},{}} : 7.0 : 0.14285714285714285
+                                      {{},{5},{6},{0,4},{3},{1},{2}} : 9.0 : 0.1111111111111111

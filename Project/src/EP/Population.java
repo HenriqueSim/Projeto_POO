@@ -110,7 +110,7 @@ public class Population {
     }
 
     public void setBestIndividual(Individual ind){
-        this.bestIndividual = ind;
+        this.bestIndividual= new Individual(ind,1);
     }
 
     public void SetRandomBestIndividual(){

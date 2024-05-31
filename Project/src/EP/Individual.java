@@ -15,9 +15,13 @@ public class Individual {
     }
 
     // Copy constructor
-    public Individual(Individual i) {
+    public Individual(Individual i, int mode) {
         // Assuming Solution and Event have copy constructors
-        this.solution = i.getSolution().deepCopy();
+        if (mode == 0){
+            this.solution = i.getSolution().reproSolution();
+        }else{
+            this.solution = i.getSolution().copySolution();
+        }
         this.comfort = this.solution.calculateComfort();
     }
 

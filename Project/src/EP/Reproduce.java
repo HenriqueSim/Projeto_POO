@@ -31,7 +31,7 @@ public class Reproduce extends Event {
  
         Population population = Population.getInstance();
 
-        Individual newIndividual = new Individual(this.individual);
+        Individual newIndividual = new Individual(this.individual,0);
 
         population.addIndividual(newIndividual);
 

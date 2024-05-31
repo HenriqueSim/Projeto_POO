@@ -1,15 +1,14 @@
 package Main;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.ArrayList;
-
 import DSS.Pec;
 import DSS.Probability_Distribution;
 import DSS.Random_Exp;
 import EP.*;
 import PA.Empire;
 import PA.MatrixC;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
 
 
 /**********************************************************************
@@ -113,6 +112,7 @@ public class Main_loop{
         System.out.println("Sigma: " + sigma);
 
         double currentTime = 0;
+        double nextEventTime = 0;
 
         double nextOutputTime = currentTime + maxSimTime/20;
         
@@ -161,12 +161,13 @@ public class Main_loop{
 
         //Simulation loop
         //runsim();
-        while ((currentTime < maxSimTime && pec.hasPendingEvents()) && population.getBestIndividual().getComfort()!=1){
-            if (currentTime >= nextOutputTime){
+        while ((pec.hasPendingEvents()) && population.getBestIndividual().getComfort()!=1){
+            if (nextEventTime > nextOutputTime){
                 System.out.println("Observation " + observationNumber + ":"); //("Observation " + observationNumber + ":")
                 observationNumber++;
+                printOutput(nextOutputTime);
                 nextOutputTime += (maxSimTime/20);
-                printOutput(currentTime);
+                System.out.println(nextOutputTime);
 
             }   
             //System.out.println("Number of Inds:" + population.getN_ind());
@@ -178,16 +179,23 @@ public class Main_loop{
             }else{
                 IEvent nextEvent = pec.nextEvent();
 
-                currentTime = ((Event) nextEvent).getTimestamp();
+                //currentTime = ((Event) nextEvent).getTimestamp();
                 
                 //Execute event
                 nextEvent.execute();
                 //System.out.println(nextEvent + " " + nextEvent.getIndividual());
-                //pec.peekEvent();
+                if(pec.hasPendingEvents()){
+                    nextEventTime = ((Event)pec.peekEvent()).getTimestamp();
+                }
             }
         }
-        System.out.println("Observation " + observationNumber + ":");
-        printOutput(currentTime);
+        while(observationNumber<=20){
+            // System.out.println(currentTime);
+            System.out.println("Observation " + observationNumber + ":");
+            observationNumber++;
+            printOutput(nextOutputTime);
+            nextOutputTime += (maxSimTime/20);
+        }
 
         //System.out.println("Simulation Finished at: " + currentTime);
 

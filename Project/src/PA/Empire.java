@@ -45,19 +45,25 @@ public class Empire implements Solution{
     }
 
     //Copy constructor
-    private Empire(Empire e){
+    private Empire(Empire e, int mode){
         this.matrix = e.matrix;
         this.nPlanetarySystems = e.getNPlanetarySystems();
         this.nPatrols = e.getNPatrols();
         this.distributions = copyDistributions(e.getDistributions());
         this.comfort = e.getComfort();
-        reproduceEmpire();
+        if (mode == 0){
+            reproduceEmpire();
+        }
         this.comfort = calculateComfort();
     }
 
-    public Solution deepCopy() {
+    public Solution reproSolution() {
         // Create and return a deep copy of the current Empire instance
-        return new Empire(this); // Assuming a copy constructor exists in Empire
+        return new Empire(this,0); // Assuming a copy constructor exists in Empire
+    }
+
+    public Solution copySolution() {
+        return new Empire(this, 1);
     }
 
     public ArrayList<Distribution> copyDistributions(ArrayList<Distribution> e_distributions){
