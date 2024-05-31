@@ -47,6 +47,9 @@ public class Distribution {
         this.cost = Icost.calculateCost(id, planetarySystems);
     }
 
+    public void recalculateCost(){
+        this.cost = Icost.calculateCost(patrolID, planetarySystems);
+    }
     public int getCost(){
         return cost;
     }

@@ -116,6 +116,10 @@ public class Empire implements Solution{
             } 
             this.distributions.get(r).planetarySystems.add(removedSystem);
         }
+
+        for(Distribution d : this.distributions){
+            d.recalculateCost();
+        }
     }
 
     public Solution mutate(){
@@ -145,7 +149,13 @@ public class Empire implements Solution{
         while(r == j){
             r = random.nextInt(n);
         }
+
         this.distributions.get(r).planetarySystems.add(p);
+        
+        for(Distribution d : this.distributions){
+            d.recalculateCost();
+        }
+        
         this.comfort = calculateComfort();
         return this;
     }
