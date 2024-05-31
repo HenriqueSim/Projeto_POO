@@ -5,14 +5,34 @@ import DSS.Pec;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Class that represents an epidemic operator.
+ * It is responsible for removing individuals from the population once it reaches a certain threshold.
+ * 
+ * The class has one method, executeEpidemic(), which removes individuals from the population based on a probability of survival,
+ * and another method, getNumberEpidemics(), which returns the number of epidemics that have occurred.
+ * 
+ */
 public class Epidemic {
+    
     private static int numberEpidemics = 0;
 
+    /**
+     * Constructor for the Epidemic class.
+     * It calls the executeEpidemic() method and increments the number of epidemics.
+     */
     public Epidemic() {
         executeEpidemic();
         numberEpidemics++;
     }
 
+    /**
+     * Method that removes individuals from the population based on a probability of survival.
+     * It guarentees that the best five different individuals are not removed (it can include the {@link EP.Population#getBestIndividual bestIndividual} if it's alive).
+     * The probability of survival is determined by 2/3 of the comfort of the individual.
+     * Individuals with a higher comfort have a higher probability of survival.
+     * The method also removes the events associated with the individuals that have died.
+     */
     public void executeEpidemic() {
 
         Population population = Population.getInstance();
@@ -54,6 +74,11 @@ public class Epidemic {
         population.setIndividuals(survivors);  
     }
 
+    /**
+     * Method that returns the number of epidemics that have occurred.
+     * 
+     * @return the number of epidemics that have occurred
+     */
     public static int getNumberEpidemics(){
         return numberEpidemics;
     }
