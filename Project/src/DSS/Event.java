@@ -1,7 +1,7 @@
 package DSS;
 
 /**
- * The Event class represents an abstract event in a discrete event simulation.
+ * The Event class represents an abstract event in a discrete time event simulation.
  * It implements the {@link DSS.IEvent IEvent} interface and provides a base implementation for events
  * with a timestamp. Subclasses must implement the execute method.
  */

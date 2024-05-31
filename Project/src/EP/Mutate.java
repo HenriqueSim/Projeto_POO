@@ -77,11 +77,12 @@ public class Mutate extends Event{
      * If the new mutation timestamp is before the death timestamp, it adds the new mutation to the PEC.
      * It also notifies the population that an individual has been changed, for the population.
      */
+    @Override
     public void execute(){
         Population population = Population.getInstance();
         this.individual.mutate();
 
-        //calculate new mutation
+        // Calculate new mutation event for the individual
         Pec pec = Pec.getInstance();
 
         Random_Exp randomM = new Random_Exp(this.individual.calculateMutate(population.sigma));
@@ -90,8 +91,8 @@ public class Mutate extends Event{
             pec.addEvent(mutate);
             individual.setMutate(mutate);
         }
-        //Notify population an individual has been changed
+
+        // Notify population that an individual has been updated
         population.updatedIndividual(this.individual);
     }
-    
 }
