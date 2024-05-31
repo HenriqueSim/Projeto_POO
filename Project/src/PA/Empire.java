@@ -10,31 +10,36 @@ import java.util.Random;
 import java.util.Set;
 
 
-/*********************************************
- * Class Empire
- * 
- * This class represents an empire which is a possible solution to the problem
- * This is also the individual of the population (Evolution Programming package)
- * 
- * 
- * 
- * 
- *********************************************/
+/**
+ * The Empire class represents an empire, which is a possible solution to the problem.
+ * This class is also an individual of the population in the Evolution Programming package.
+ */
 public class Empire implements Solution{
 
+    /** The comfort level of the empire */
     private double comfort;
+    
+    /** The list of distributions in the empire */
     private ArrayList<Distribution> distributions;
+    
+    /** The matrix used for cost calculations */
     private MatrixC matrix;
+    
+    /** The number of patrols in the empire */
     private int nPatrols;
+    
+    /** The number of planetary systems in the empire */
     private int nPlanetarySystems;
+    
+    /** The total policing time of the empire */
     private double tz;
 
-    // public Empire(ArrayList<Distribution> distributions, int nPatrols){
-    //     this.matrix = MatrixC.getInstance();
-    //     this.distributions = distributions;
-    //     this.comfort = calculateComfort();
-    // }
-
+    /**
+     * Creates an empire with the specified number of patrols and planetary systems.
+     *
+     * @param nPatrols the number of patrols
+     * @param nPlanetarySystems the number of planetary systems
+     */
     public Empire(int nPatrols, int nPlanetarySystems){
         this.matrix = MatrixC.getInstance();
         this.nPlanetarySystems = nPlanetarySystems;
@@ -44,7 +49,12 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
-    //Copy constructor
+    /**
+     * Copy constructor to create a new empire from an existing one, with an option to reproduce.
+     *
+     * @param e the existing empire to copy
+     * @param mode the mode of reproduction (0 to reproduce, 1 to copy)
+     */
     private Empire(Empire e, int mode){
         this.matrix = e.matrix;
         this.nPlanetarySystems = e.getNPlanetarySystems();
@@ -57,14 +67,30 @@ public class Empire implements Solution{
         this.comfort = calculateComfort();
     }
 
+    /**
+     * Reproduces the empire to create a new solution.
+     *
+     * @return the new reproduced solution
+     */
     public Solution reproSolution() {
         return new Empire(this,0);
     }
 
+    /**
+     * Creates a copy of the current empire.
+     *
+     * @return the copied solution
+     */
     public Solution copySolution() {
         return new Empire(this, 1);
     }
 
+    /**
+     * Copies the distributions from the given list of distributions.
+     *
+     * @param e_distributions the list of distributions to copy
+     * @return the copied list of distributions
+     */
     public ArrayList<Distribution> copyDistributions(ArrayList<Distribution> e_distributions){
         ArrayList<Distribution> distributionsCopy = new ArrayList<>(e_distributions.size());
         int i = 0;
@@ -75,6 +101,9 @@ public class Empire implements Solution{
         return distributionsCopy;
     }
 
+    /**
+     * Reproduces the empire by removing a percentage of the planetary systems and adding them to a different patrol.
+     */
     public void reproduceEmpire(){
         int m = this.nPlanetarySystems;
         int n = this.nPatrols;
@@ -124,6 +153,11 @@ public class Empire implements Solution{
         }
     }
 
+    /**
+     * Mutates the empire by removing a planetary system from a random patrol and adding it to a different patrol.
+     *
+     * @return the mutated solution
+     */
     public Solution mutate(){
         int m = this.nPlanetarySystems;
         int n = this.nPatrols;
@@ -161,6 +195,11 @@ public class Empire implements Solution{
         return this;
     }
 
+    /**
+     * Calculates the comfort level of the empire.
+     *
+     * @return the comfort level of the empire
+     */
     public double calculateComfort(){
         double tz = 0;
         double t_min = this.matrix.getT_min();
@@ -179,6 +218,9 @@ public class Empire implements Solution{
         return t_min/tz;
     }
 
+    /**
+     * Initializes the distributions of the empire with random planetary systems.
+     */
     private void initializeDistributionsRandom(){
         int nElements;      //Number of planetary systems for the specific distribution
         int sumPlanetarySystems = 0;    //Sum of the planetary systems for the distributions assigned to the moment
@@ -206,14 +248,29 @@ public class Empire implements Solution{
         }
     }
 
+    /**
+     * Returns the comfort level of the empire.
+     *
+     * @return the comfort level of the empire
+     */
     public double getComfort(){
         return this.comfort;
     }
 
+    /**
+     * Returns the list of distributions in the empire.
+     *
+     * @return the list of distributions in the empire
+     */
     public ArrayList<Distribution> getDistributions(){
         return this.distributions;
     }
 
+    /**
+     * Returns a formatted string representation of the empire.
+     *
+     * @return the formatted string representation of the empire
+     */
     public String getFormatedEmpire(){
         int i=0;
         StringBuilder formatedEmpireDist = new StringBuilder();
@@ -242,7 +299,12 @@ public class Empire implements Solution{
         return formatedEmpireDist.toString();
     }
 
-    // Override equals to compare the formatted empire strings
+    /**
+     * Compares this empire with another object for equality.
+     *
+     * @param obj the object to compare with
+     * @return {@code true} if the objects are equal, {@code false} otherwise
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -255,20 +317,39 @@ public class Empire implements Solution{
         return this.getFormatedEmpire().equals(that);
     }
 
-    // Override hashCode to use the formatted empire string
+    /**
+     * Returns the hash code of this empire.
+     *
+     * @return the hash code of this empire
+     */
     @Override
     public int hashCode() {
         return this.getFormatedEmpire().hashCode();
     }
 
+    /**
+     * Returns the total policing time of the empire.
+     *
+     * @return the total policing time of the empire
+     */
     public double getPolicingTime(){
         return tz;
     }
 
+    /**
+     * Returns the number of planetary systems in the empire.
+     *
+     * @return the number of planetary systems
+     */
     public int getNPlanetarySystems(){
         return this.nPlanetarySystems;
     }
 
+    /**
+     * Returns the number of patrols in the empire.
+     *
+     * @return the number of patrols
+     */
     public int getNPatrols(){
         return this.nPatrols;
     }

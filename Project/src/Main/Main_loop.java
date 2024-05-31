@@ -65,6 +65,9 @@ public class Main_loop{
                     throw new IOException("File is empty or only contains header line");
                 }
                 String[] params = line.trim().split("\\s+");
+                if (params.length != 8) {
+                    throw new IOException("Invalid number of parameters in the header line");
+                }
                 numberPatrols = Integer.parseInt(params[0]);
                 numberPlanetarySystems = Integer.parseInt(params[1]);
                 maxSimTime = Double.parseDouble(params[2]);
@@ -130,8 +133,6 @@ public class Main_loop{
                 observationNumber++;
                 printOutput(nextOutputTime);
                 nextOutputTime += (maxSimTime/20);
-                System.out.println(nextOutputTime);
-
             }   
             if (population.getN_ind() > epidemicThreshold){
                 epidemic = new Epidemic();
