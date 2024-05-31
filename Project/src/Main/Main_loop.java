@@ -238,7 +238,7 @@ public class Main_loop{
             System.out.println("    Other candidates distributions:   ");
 
         }
-        else if (population.getBestIndividual() == bestFive.get(0) && bestFive.size() > 0){
+        else if ((((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()).equals((((Empire)bestFive.get(0).getSolution())).getFormatedEmpire()) && !bestFive.isEmpty()){
             index = 1;
             aux = 1;     
         }

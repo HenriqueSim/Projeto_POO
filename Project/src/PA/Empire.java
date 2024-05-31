@@ -300,7 +300,5 @@ public class Empire implements Solution{
     public int getNPatrols(){
         return this.nPatrols;
     }
-
-
     
 }
