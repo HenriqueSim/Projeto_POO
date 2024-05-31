@@ -180,19 +180,6 @@ public class Population {
     }
 
     /**
-     * Set the best individual of the population.
-     * @param ind
-     */
-    public void SetRandomBestIndividual(){
-        Random r = new Random();
-        int i = r.nextInt(n_ind);
-        while(individuals.get(i)==bestIndividual){
-            i = r.nextInt(n_ind);
-        }
-        setBestIndividual(individuals.get(i));
-    }
-
-    /**
      * Sort the individuals of the population by comfort in a descending order.
      * 
      */
