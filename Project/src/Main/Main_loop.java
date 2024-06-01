@@ -115,19 +115,19 @@ public class Main_loop{
         for (int i = 0; i < numberInitialIndividuals; i++){
             population.addIndividual(ind = new Individual(new Empire(numberPatrols, numberPlanetarySystems)));
             // calculate new events
-            Probability_Distribution randomD = new Random_Exp(ind.calculateDeath(population.mu));
+            Probability_Distribution randomD = new Random_Exp(ind.calculateDeath(mu));
             Death death = new Death(randomD.getRandom(), ind);
             pec.addEvent(death);
             ind.setDeath(death); 
 
-            Random_Exp randomR = new Random_Exp(ind.calculateReproduce(population.ro));
+            Random_Exp randomR = new Random_Exp(ind.calculateReproduce(ro));
             Reproduce reproduce = new Reproduce(randomR.getRandom(), ind, death.getTimestamp());
             if (reproduce.compareTo(death) <= 0) {
                 pec.addEvent(reproduce);
                 ind.setReproduce(reproduce);
             }
 
-            Random_Exp randomM = new Random_Exp(ind.calculateMutate(population.sigma));
+            Random_Exp randomM = new Random_Exp(ind.calculateMutate(sigma));
             Mutate mutate = new Mutate(randomM.getRandom(), ind, death.getTimestamp());
             if (mutate.compareTo(death) <= 0) {
                 pec.addEvent(mutate);

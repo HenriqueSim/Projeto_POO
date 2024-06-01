@@ -1,252 +1,259 @@
 Observation 1:
     Present instant:                  0.5
-    Number of realized events:        2
-    Population size:                  12
+    Number of realized events:        1
+    Population size:                  11
     Number of epidemics:              0
     Best distribution of the patrols: {{0,1},{2,3}}
     Empire policing time:             10.0
     Comfort:                          0.2
-    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+    Other candidates distributions:   {{0,2},{1,3}} : 10.0 : 0.2
                                       {{0,1,3},{2}} : 11.0 : 0.18181818181818182
-                                      {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{1},{0,2,3}} : 19.0 : 0.10526315789473684
+                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
+                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
 Observation 2:
     Present instant:                  1.0
     Number of realized events:        6
-    Population size:                  12
+    Population size:                  11
     Number of epidemics:              0
     Best distribution of the patrols: {{0,1},{2,3}}
     Empire policing time:             10.0
     Comfort:                          0.2
-    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+    Other candidates distributions:   {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{1,3},{0,2}} : 10.0 : 0.2
                                       {{0,1,3},{2}} : 11.0 : 0.18181818181818182
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
                                       {{1,2,3},{0}} : 19.0 : 0.10526315789473684
 Observation 3:
     Present instant:                  1.5
-    Number of realized events:        11
+    Number of realized events:        10
     Population size:                  13
     Number of epidemics:              0
     Best distribution of the patrols: {{0,1},{2,3}}
     Empire policing time:             10.0
     Comfort:                          0.2
-    Other candidates distributions:   {{0,1,3},{2}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
-                                      {{},{0,1,2,3}} : 20.0 : 0.1
-                                      {{0,1,2,3},{}} : 20.0 : 0.1
+    Other candidates distributions:   {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+                                      {{3},{0,1,2}} : 11.0 : 0.18181818181818182
+                                      {{1,2},{0,3}} : 18.0 : 0.1111111111111111
 Observation 4:
     Present instant:                  2.0
-    Number of realized events:        12
-    Population size:                  13
-    Number of epidemics:              0
-    Best distribution of the patrols: {{0,1},{2,3}}
-    Empire policing time:             10.0
-    Comfort:                          0.2
-    Other candidates distributions:   {{0,1,3},{2}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
-                                      {{},{0,1,2,3}} : 20.0 : 0.1
-Observation 5:
-    Present instant:                  2.5
-    Number of realized events:        19
-    Population size:                  17
-    Number of epidemics:              0
-    Best distribution of the patrols: {{0,1},{2,3}}
-    Empire policing time:             10.0
-    Comfort:                          0.2
-    Other candidates distributions:   {{0,1,3},{2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
-Observation 6:
-    Present instant:                  3.0
-    Number of realized events:        26
+    Number of realized events:        20
     Population size:                  15
     Number of epidemics:              0
     Best distribution of the patrols: {{0,1},{2,3}}
     Empire policing time:             10.0
     Comfort:                          0.2
-    Other candidates distributions:   {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
-                                      {{2},{0,1,3}} : 19.0 : 0.10526315789473684
-Observation 7:
-    Present instant:                  3.5
-    Number of realized events:        31
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
+Observation 5:
+    Present instant:                  2.5
+    Number of realized events:        24
     Population size:                  17
     Number of epidemics:              0
     Best distribution of the patrols: {{0,1},{2,3}}
     Empire policing time:             10.0
     Comfort:                          0.2
-    Other candidates distributions:   {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
+Observation 6:
+    Present instant:                  3.0
+    Number of realized events:        32
+    Population size:                  21
+    Number of epidemics:              0
+    Best distribution of the patrols: {{0,1},{2,3}}
+    Empire policing time:             10.0
+    Comfort:                          0.2
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
+                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+                                      {{3},{0,1,2}} : 11.0 : 0.18181818181818182
+Observation 7:
+    Present instant:                  3.5
+    Number of realized events:        35
+    Population size:                  23
+    Number of epidemics:              0
+    Best distribution of the patrols: {{0,3},{1,2}}
+    Empire policing time:             2.0
+    Comfort:                          1.0
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
+                                      {{3},{0,1,2}} : 11.0 : 0.18181818181818182
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 8:
     Present instant:                  4.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 9:
     Present instant:                  4.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 10:
     Present instant:                  5.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 11:
     Present instant:                  5.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 12:
     Present instant:                  6.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 13:
     Present instant:                  6.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 14:
     Present instant:                  7.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 15:
     Present instant:                  7.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 16:
     Present instant:                  8.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 17:
     Present instant:                  8.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 18:
     Present instant:                  9.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 19:
     Present instant:                  9.5
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
 Observation 20:
     Present instant:                  10.0
-    Number of realized events:        34
-    Population size:                  19
+    Number of realized events:        35
+    Population size:                  23
     Number of epidemics:              0
     Best distribution of the patrols: {{0,3},{1,2}}
     Empire policing time:             2.0
     Comfort:                          1.0
-    Other candidates distributions:   {{0,1},{2,3}} : 10.0 : 0.2
-                                      {{0,1,3},{2}} : 11.0 : 0.18181818181818182
+    Other candidates distributions:   {{1,3},{0,2}} : 10.0 : 0.2
+                                      {{0,2},{1,3}} : 10.0 : 0.2
+                                      {{0,1},{2,3}} : 10.0 : 0.2
                                       {{3},{0,1,2}} : 11.0 : 0.18181818181818182
-                                      {{0},{1,2,3}} : 11.0 : 0.18181818181818182
-                                      {{1,2,3},{0}} : 19.0 : 0.10526315789473684
+                                      {{0,2,3},{1}} : 11.0 : 0.18181818181818182
