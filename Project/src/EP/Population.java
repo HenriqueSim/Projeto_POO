@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.Random;
 import java.util.Set;
 
 
@@ -218,8 +217,8 @@ public class Population {
         }
         for (; i < individuals.size() && count < 5; i++) {
             Individual individual = individuals.get(i);
-            if (!uniqueIndividuals.contains(individual.getSolution().getFormatedEmpire())) {
-                uniqueIndividuals.add(individual.getSolution().getFormatedEmpire());
+            if (!uniqueIndividuals.contains(individual.getSolution().getFormatedSolution())) {
+                uniqueIndividuals.add(individual.getSolution().getFormatedSolution());
                 bestFive.add(individual);
                 count++;
             }

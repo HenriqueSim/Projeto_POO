@@ -161,7 +161,7 @@ public class Main_loop{
         System.out.println("    Number of realized events:        " + pec.getNumberExecutedEvents());
         System.out.println("    Population size:                  " + population.getN_ind());
         System.out.println("    Number of epidemics:              " + Epidemic.getNumberEpidemics());
-        System.out.println("    Best distribution of the patrols: " + (((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()));
+        System.out.println("    Best distribution of the patrols: " + (((Empire)population.getBestIndividual().getSolution()).getFormatedSolution()));
         System.out.println("    Empire policing time:             " + (((Empire)population.getBestIndividual().getSolution()).getPolicingTime()));
         System.out.println("    Comfort:                          " + population.getBestIndividual().getComfort());
                
@@ -172,18 +172,18 @@ public class Main_loop{
             System.out.println("    Other candidates distributions:   ");
 
         }
-        else if ((((Empire)population.getBestIndividual().getSolution()).getFormatedEmpire()).equals((((Empire)bestFive.get(0).getSolution())).getFormatedEmpire()) && !bestFive.isEmpty()){
+        else if ((((Empire)population.getBestIndividual().getSolution()).getFormatedSolution()).equals((((Empire)bestFive.get(0).getSolution())).getFormatedSolution()) && !bestFive.isEmpty()){
             index = 1;
             aux = 1;     
         }
 
         for(; index < Math.min(bestFive.size(), population.getN_ind()); index++){
             if(index==aux){
-            System.out.println("    Other candidates distributions:   " + (bestFive.get(index).getSolution().getFormatedEmpire()) +" : " 
+            System.out.println("    Other candidates distributions:   " + (bestFive.get(index).getSolution().getFormatedSolution()) +" : " 
             + (((Empire)bestFive.get(index).getSolution()).getPolicingTime()) +" : "
             +   bestFive.get(index).getComfort());
             }else{  
-            System.out.println("                                      " + bestFive.get(index).getSolution().getFormatedEmpire() +" : " 
+            System.out.println("                                      " + bestFive.get(index).getSolution().getFormatedSolution() +" : " 
             + (((Empire)bestFive.get(index).getSolution()).getPolicingTime()) +" : "
             +   bestFive.get(index).getComfort());
             }  

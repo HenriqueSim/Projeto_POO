@@ -11,8 +11,33 @@ import java.util.Set;
 
 
 /**
- * The Empire class represents an empire, which is a possible solution to the problem.
- * This class is also an individual of the population in the Evolution Programming package.
+ * The {@code Empire} class represents an empire in a patrol allocation simulation.
+ * It implements the {@code Solution} interface, allowing it to be used within an evolutionary programming context.
+ * The class maintains a list of patrol distributions and calculates the comfort level of the empire based on patrol costs.
+ * <p>
+ * Constructors:
+ * <ul>
+ *     <li>{@link #Empire(int, int)}: creates an empire with the specified number of patrols and planetary systems</li>
+ *     <li>{@link #Empire(Empire, int)}: copy constructor to create a new empire from an existing one, with an option to reproduce</li>
+ * </ul>
+ * </p>
+ * <p>
+ * Methods:
+ * <ul>
+ *     <li>{@link #reproSolution()}: reproduces the empire to create a new solution</li>
+ *     <li>{@link #copySolution()}: creates a copy of the current empire</li>
+ *     <li>{@link #reproduceEmpire()}: reproduces the empire by removing a percentage of the planetary systems and adding them to a different patrol</li>
+ *     <li>{@link #mutate()}: mutates the empire by removing a planetary system from a random patrol and adding it to a different patrol</li>
+ *     <li>{@link #calculateComfort()}: calculates the comfort level of the empire</li>
+ *     <li>{@link #initializeDistributionsRandom()}: initializes the distributions of the empire with random planetary systems</li>
+ *     <li>{@link #getComfort()}: returns the comfort level of the empire</li>
+ *     <li>{@link #getDistributions()}: returns the list of distributions in the empire</li>
+ *     <li>{@link #getFormatedSolution()}: returns a formatted string representation of the empire</li>
+ *     <li>{@link #getPolicingTime()}: returns the total policing time of the empire</li>
+ *     <li>{@link #getNPlanetarySystems()}: returns the number of planetary systems in the empire</li>
+ *     <li>{@link #getNPatrols()}: returns the number of patrols in the empire</li>
+ * </ul>
+ * </p>
  */
 public class Empire implements Solution{
 
@@ -124,7 +149,7 @@ public class Empire implements Solution{
                 int k = -1;
                 innerloop: for (Distribution d : this.distributions) {
                     k++;
-                    Iterator<Integer> iterator = d.planetarySystems.iterator();
+                    Iterator<Integer> iterator = d.getPlanetarySystems().iterator();
                     while (iterator.hasNext()) {
                         int j = iterator.next();
                         if (j == p) {
@@ -145,7 +170,7 @@ public class Empire implements Solution{
             while (r == originalPatrol){
                 r = random.nextInt(n);
             } 
-            this.distributions.get(r).planetarySystems.add(removedSystem);
+            this.distributions.get(r).getPlanetarySystems().add(removedSystem);
         }
 
         for(Distribution d : this.distributions){
@@ -170,7 +195,7 @@ public class Empire implements Solution{
         outerloop:
         for(Distribution d : this.distributions){
             j++;
-            Iterator<Integer> iterator = d.planetarySystems.iterator();
+            Iterator<Integer> iterator = d.getPlanetarySystems().iterator();
             while (iterator.hasNext()) {
                 int i = iterator.next();
                 if (i == p) {
@@ -185,7 +210,7 @@ public class Empire implements Solution{
             r = random.nextInt(n);
         }
 
-        this.distributions.get(r).planetarySystems.add(p);
+        this.distributions.get(r).getPlanetarySystems().add(p);
         
         for(Distribution d : this.distributions){
             d.recalculateCost();
@@ -271,7 +296,7 @@ public class Empire implements Solution{
      *
      * @return the formatted string representation of the empire
      */
-    public String getFormatedEmpire(){
+    public String getFormatedSolution(){
         int i=0;
         StringBuilder formatedEmpireDist = new StringBuilder();
         formatedEmpireDist.append("{");
@@ -311,10 +336,10 @@ public class Empire implements Solution{
         if (obj == null || getClass() != obj.getClass()) return false;
 
         String that = (String) obj;
-        if(this.getFormatedEmpire().equals(that)){
+        if(this.getFormatedSolution().equals(that)){
             System.out.println("equals");
         }
-        return this.getFormatedEmpire().equals(that);
+        return this.getFormatedSolution().equals(that);
     }
 
     /**
@@ -324,7 +349,7 @@ public class Empire implements Solution{
      */
     @Override
     public int hashCode() {
-        return this.getFormatedEmpire().hashCode();
+        return this.getFormatedSolution().hashCode();
     }
 
     /**

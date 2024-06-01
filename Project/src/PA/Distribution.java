@@ -17,28 +17,21 @@ import java.util.Set;
  * </ul>
  * </p>
  * <p>
- * Attributes:
- * <ul>
- *     <li>{@code cost}: the cost of the distribution</li>
- *     <li>{@code patrolID}: the id of the patrol</li>
- *     <li>{@code planetarySystems}: the planetary systems assigned to the patrol</li>
- *     <li>{@code Icost}: the cost matrix</li>
- * </ul>
  * </p>
  */
 public class Distribution {
 
     /** The cost of the distribution */
-    public int cost;
+    private int cost;
     
     /** The id of the patrol */
-    public int patrolID;
+    private int patrolID;
     
     /** The planetary systems assigned to the patrol */
-    public ArrayList<Integer> planetarySystems;
+    private ArrayList<Integer> planetarySystems;
     
     /** The cost matrix */
-    public Cost Icost = MatrixC.getInstance();
+    private Cost Icost = MatrixC.getInstance();
 
     /**
      * Creates a distribution with the specified id and planetary systems.
