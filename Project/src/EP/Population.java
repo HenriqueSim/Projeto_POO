@@ -181,7 +181,7 @@ public class Population {
 
     /**
      * Set the best individual of the population.
-     * @param ind
+     * 
      */
     public void SetRandomBestIndividual(){
         Random r = new Random();
