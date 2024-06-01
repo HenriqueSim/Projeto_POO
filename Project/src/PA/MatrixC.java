@@ -38,7 +38,7 @@ public class MatrixC implements Cost {
     private int columns;
     
     /** The sum of the minimum values of each column */
-    private int t_min;
+    private double t_min;
 
     /**
      * Private constructor to initialize the matrix with random values.
@@ -187,7 +187,7 @@ public class MatrixC implements Cost {
      *
      * @return the sum of the minimum values of each column
      */
-    public int getT_min() {
+    public double getT_min() {
         return t_min;
     }
 
