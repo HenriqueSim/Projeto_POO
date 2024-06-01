@@ -4,21 +4,21 @@ import DSS.*;
 
 
 /**
- * The {@code Mutate} class represents a mutation operator in the population.
- * It provides constructors to create a mutation operator with a specified individual and death timestamp
- * and methods to get and set the attributes of the mutation operator.
+ * The {@code Mutate} class represents a mutation event in the population.
+ * It provides constructors to create a mutation event with a specified individual and death timestamp
+ * and methods to get and set the attributes of the mutation event.
  * <p>
  * Constructors:
  * <ul>
- *     <li>{@link #Mutate(double, Individual, double)}: creates a mutation operator with the specified timestamp, individual, and death timestamp</li>
- *     <li>{@link #Mutate(double, Individual)}: creates a mutation operator with the specified timestamp and individual</li>
+ *     <li>{@link #Mutate(double, Individual, double)}: creates a mutation event with the specified timestamp, individual, and death timestamp</li>
+ *     <li>{@link #Mutate(double, Individual)}: creates a mutation event with the specified timestamp and individual</li>
  * </ul>
  * </p>
  * Methods:
  * <ul>
- *    <li>{@link #execute()}: executes the mutation operator</li>
- *    <li>{@link #setIndividual(Individual)}: sets the individual of the mutation operator</li>
- *    <li>{@link #getIndividual()}: returns the individual of the mutation operator</li>
+ *    <li>{@link #execute()}: executes the mutation event</li>
+ *    <li>{@link #setIndividual(Individual)}: sets the individual of the mutation event</li>
+ *    <li>{@link #getIndividual()}: returns the individual of the mutation event</li>
  * </ul>
  * </ul>
  * <p>
@@ -30,11 +30,11 @@ public class Mutate extends Event{
     private double deathTimeStamp;
 
     /**
-     * Creates a mutation operator with the specified timestamp, individual, and death timestamp.
+     * Creates a mutation event with the specified timestamp, individual, and death timestamp.
      *
-     * @param timestamp the timestamp of the mutation operator
-     * @param individual the individual of the mutation operator
-     * @param deathTimeStamp the death timestamp of the mutation operator
+     * @param timestamp the timestamp of the mutation event
+     * @param individual the individual of the mutation event
+     * @param deathTimeStamp the death timestamp of the mutation event
      */
     public Mutate(double timestamp, Individual individual, double deathTimeStamp){
         super(timestamp);
@@ -43,10 +43,10 @@ public class Mutate extends Event{
     }
 
     /**
-     * Creates a mutation operator with the specified timestamp and individual.
+     * Creates a mutation event with the specified timestamp and individual.
      *
-     * @param timestamp the timestamp of the mutation operator
-     * @param individual the individual of the mutation operator
+     * @param timestamp the timestamp of the mutation event
+     * @param individual the individual of the mutation event
      */
     public Mutate(double timestamp, Individual individual) {
         super(timestamp);
@@ -54,25 +54,25 @@ public class Mutate extends Event{
     }
 
     /**
-     * Sets the individual of the mutation operator.
+     * Sets the individual of the mutation event.
      *
-     * @param individual the individual of the mutation operator
+     * @param individual the individual of the mutation event
      */
     void setIndividual(Individual individual) {
         this.individual = individual;
     }
 
     /**
-     * Returns the individual of the mutation operator.
+     * Returns the individual of the mutation event.
      *
-     * @return the individual of the mutation operator
+     * @return the individual of the mutation event
      */
     Individual getIndividual() {
         return this.individual;
     }
 
     /**
-     * Executes the mutation operator.
+     * Executes the mutation event.
      * It mutates the individual and calculates a new mutation.
      * If the new mutation timestamp is before the death timestamp, it adds the new mutation to the PEC.
      * It also notifies the population that an individual has been changed, for the population.

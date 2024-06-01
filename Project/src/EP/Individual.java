@@ -18,9 +18,9 @@ import DSS.Event;
  * <ul>
  *     <li>{@code solution}: the solution of the individual</li>
  *     <li>{@code comfort}: the comfort of the individual</li>
- *     <li>{@code death}: the event of the individual's death</li>
- *     <li>{@code reproduce}: the event of the individual's reproduction</li>
- *     <li>{@code mutate}: the event of the individual's mutation</li>
+ *     <li>{@code death}: the event (operator) of the individual's death</li>
+ *     <li>{@code reproduce}: the event (operator) of the individual's reproduction</li>
+ *     <li>{@code mutate}: the event (operator) of the individual's mutation</li>
  * </ul>
  * </p>
  */
@@ -88,18 +88,18 @@ public class Individual {
     }
 
     /**
-     * Sets the reproduction operator of the individual.
+     * Sets the reproduction event of the individual.
      * 
-     * @param reproduce the reproduction operator of the individual
+     * @param reproduce the reproduction event of the individual
      */
     public void setReproduce(Event reproduce){
         this.reproduce = reproduce;
     }
 
     /**
-     * Sets the mutation operator of the individual.
+     * Sets the mutation event of the individual.
      * 
-     * @param mutate the mutation operator of the individual
+     * @param mutate the mutation event of the individual
      */
     public void setMutate(Event mutate){
         this.mutate = mutate;
@@ -115,18 +115,18 @@ public class Individual {
     }
 
     /**
-     * Returns the reproduction operator of the individual.
+     * Returns the reproduction event of the individual.
      * 
-     * @return the reproduction operator of the individual
+     * @return the reproduction event of the individual
      */
     public Event getReproduce(){
         return this.reproduce;
     }
 
     /**
-     * Returns the mutation operator of the individual.
+     * Returns the mutation event of the individual.
      * 
-     * @return the mutation operator of the individual
+     * @return the mutation event of the individual
      */
     public Event getMutate(){
         return this.mutate;
