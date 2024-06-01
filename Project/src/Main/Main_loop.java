@@ -13,20 +13,30 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 
-/**********************************************************************
- *  Class Main_loop
- * 
- * Implements the main loop of the simulation that will run until there are no more events to process.
- * pseudo code:
- *  while (Pec has pending events) {
- *     event = Pec.nextEvent();
- *     event.process();
- *  }
- **********************************************************************/
-
-
-
+/**
+ * The {@code Main_loop} class implements the main loop of the simulation that will run until there are no more events to process
+ * or the best individual's comfort level reaches 1.
+ * <p>
+ * The simulation initializes with parameters provided via command-line arguments. There are two modes of initialization:
+ * <ul>
+ *     <li>{@code -r n m τ ν νmax µ ρ δ}: initializes the simulation with random values based on the specified parameters.</li>
+ *     <li>{@code -f <infile>}: initializes the simulation with values from the specified input file.</li>
+ * </ul>
+ * </p>
+ * <p>
+ * Methods:
+ * <ul>
+ *     <li>{@link #main(String[])}: the entry point of the simulation.</li>
+ *     <li>{@link #printOutput(double)}: prints the simulation output at the current time.</li>
+ * </ul>
+ * </p>
+ */
 public class Main_loop{
+    /**
+     * The entry point of the simulation.
+     *
+     * @param args the command-line arguments
+     */
     public static void main(String[] args) {
         int numberPatrols = 0;
         int numberPlanetarySystems = 0;
@@ -153,6 +163,11 @@ public class Main_loop{
         }
     }
 
+    /**
+     * Prints the simulation output at the current time.
+     *
+     * @param currentTime the current simulation time
+     */
     public static void printOutput(double currentTime){
         Population population = Population.getInstance();
         Pec pec = Pec.getInstance();
