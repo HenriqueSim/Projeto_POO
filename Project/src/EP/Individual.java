@@ -10,7 +10,7 @@ import DSS.Event;
  * Constructors:
  * <ul>
  *     <li>{@link #Individual(Solution)}: creates an individual with the specified solution</li>
- *     <li>{@link #Individual(Individual, int)}: creates a copy of the individual with the specified mode</li>
+ *     <li>{@link #Individual(Individual, int)}: creates a copy of the individual with the specified mode (0 reproduce, other deep copy) </li>
  * </ul>
  * </p>
  * <p>

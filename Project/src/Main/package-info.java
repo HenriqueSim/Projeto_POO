@@ -1,5 +1,5 @@
 /**
- * Provides the main class to execute the simulation for patrol allocation in an empire.
+ * Provides the main class to execute the simulation.
  * 
  * <p>This package includes the following components:</p>
  * <ul>
